@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukraine 2026 // Frontline Satellite Walkthrough</title>
+<style>
+  :root {
+    --bg-page: #f1f5f9;
+    --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text-main: #0f172a;
+    --text-sec: #334155;
+    --text-muted: #64748b;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --purple: #6d28d9;
+    --purple-bg: #f5f3ff;
+    --teal: #0f766e;
+    --teal-bg: #f0fdfa;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* HEADER */
+  header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
+  .brand h1 { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase; }
+  .brand span {
+    font-size: 0.7rem; font-weight: 700; color: var(--blue);
+    background: var(--blue-bg); border: 1px solid #bfdbfe;
+    padding: 2px 8px; border-radius: 99px;
+  }
+
+  .nav-tabs { display: flex; gap: 6px; overflow-x: auto; }
+  .tab-btn {
+    background: var(--bg-subtle); color: var(--text-sec);
+    border: 1px solid var(--border); padding: 7px 13px;
+    border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn:hover { background: #e2e8f0; }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .view-section { display: none; padding: 14px 16px 36px; max-width: 1460px; margin: 0 auto; }
+  .view-section.active { display: block; }
+
+  /* MAP SWITCHER (3-LINE TRENCHES vs KUPYANSK ARMOURED ASSAULT) */
+  .map-switcher {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;
+  }
+  @media (max-width: 680px) { .map-switcher { grid-template-columns: 1fr; } }
+  .sec-btn {
+    background: var(--bg-card); border: 2px solid var(--border);
+    border-radius: 10px; padding: 11px 14px; text-align: left;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; transition: 0.15s;
+  }
+  .sec-btn:hover { border-color: #94a3b8; }
+  .sec-btn.active {
+    background: var(--green-bg); border-color: var(--green);
+    box-shadow: 0 3px 10px rgba(21,128,61,0.12);
+  }
+  .sec-btn.assault-btn.active {
+    background: var(--blue-bg); border-color: var(--blue);
+    box-shadow: 0 3px 10px rgba(29,78,216,0.12);
+  }
+  .sec-title { font-size: 0.92rem; font-weight: 800; color: var(--text-main); }
+  .sec-sub { font-size: 0.76rem; color: var(--text-sec); margin-top: 2px; }
+  .sec-count {
+    font-size: 0.7rem; font-weight: 800; padding: 4px 9px;
+    border-radius: 99px; background: #fff; border: 1px solid var(--border); white-space: nowrap;
+  }
+
+  /* STEP-BY-STEP WALKTHROUGH BAR */
+  .walkthrough-bar {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .wt-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;
+  }
+  .wt-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--blue); letter-spacing: 0.4px; }
+  .wt-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px;
+  }
+  .step-btn {
+    background: var(--bg-subtle); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 7px 10px; text-align: left;
+    cursor: pointer; transition: 0.15s;
+  }
+  .step-btn:hover { border-color: var(--blue); }
+  .step-btn.active {
+    background: var(--blue); color: #fff; border-color: var(--blue);
+  }
+  .step-num { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; opacity: 0.85; display: block; }
+  .step-name { font-size: 0.78rem; font-weight: 800; display: block; margin-top: 1px; }
+
+  .wt-banner {
+    margin-top: 8px; padding: 9px 12px; border-radius: 7px;
+    background: var(--blue-bg); border-left: 4px solid var(--blue);
+    font-size: 0.8rem; color: var(--text-main);
+  }
+  .wt-banner-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px;
+  }
+  @media (max-width: 680px) { .wt-banner-grid { grid-template-columns: 1fr; } }
+  .wt-box {
+    background: rgba(255,255,255,0.85); border: 1px solid #bfdbfe;
+    border-radius: 6px; padding: 7px 10px; font-size: 0.77rem; color: var(--text-sec);
+  }
+  .wt-box strong { color: var(--text-main); display: block; font-size: 0.71rem; text-transform: uppercase; margin-bottom: 2px; }
+
+  .next-step-btn {
+    background: var(--blue); color: #fff; border: none;
+    padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+
+  /* MAIN LAYOUT GRID */
+  .main-grid {
+    display: grid; grid-template-columns: 1.72fr 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1024px) { .main-grid { grid-template-columns: 1fr; } }
+
+  /* SATELLITE MAP CONTAINER */
+  .map-card {
+    background: #1a2118; border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; position: relative;
+    box-shadow: var(--shadow);
+  }
+  .gmaps-hud-top {
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 45;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none; flex-wrap: wrap; gap: 6px;
+  }
+  .hud-pill {
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(4px);
+    padding: 4px 11px; border-radius: 99px; font-size: 0.7rem; font-weight: 800;
+    color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .gmaps-hud-bottom {
+    position: absolute; bottom: 6px; left: 10px; right: 10px; z-index: 45;
+    display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none; font-size: 0.66rem; color: #fff;
+    text-shadow: 0 1px 3px #000; font-weight: 600;
+  }
+
+  .sat-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 10;
+    background: #2b3524; overflow: hidden;
+  }
+  @media (max-width: 600px) { .sat-stage { aspect-ratio: 4 / 3; } }
+
+  /* Real Satellite Tile Layer + High-Res Procedural Fallback Canvas */
+  .tile-grid {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 5; pointer-events: none; overflow: hidden;
+    filter: contrast(1.05) saturate(1.04);
+  }
+  canvas#sat-canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 2; display: block;
+    filter: contrast(1.05) saturate(1.04);
+  }
+  svg#tactical-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 20; pointer-events: none;
+  }
+  .units-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 30;
+  }
+
+  /* MICRO UNIT BUTTONS ON MAP */
+  .unit-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: none; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 2px; z-index: 32;
+    transition: transform 0.14s ease, opacity 0.2s ease;
+  }
+  .unit-marker:hover {
+    transform: translate(-50%, -53%) scale(1.18);
+    z-index: 42;
+  }
+  .unit-marker.selected {
+    transform: translate(-50%, -54%) scale(1.22);
+    z-index: 44;
+  }
+  .unit-marker.phase-focus .unit-box {
+    box-shadow: 0 0 0 3px #facc15, 0 3px 10px rgba(0,0,0,0.65);
+  }
+  .unit-box {
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px; background: rgba(255,255,255,0.95);
+    border: 2px solid var(--u-color, #1d4ed8);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    padding: 2px 4px;
+    min-width: 26px; min-height: 22px;
+  }
+  .unit-marker.selected .unit-box {
+    background: var(--u-color, #1d4ed8);
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px var(--u-color, #1d4ed8), 0 4px 12px rgba(0,0,0,0.75);
+  }
+  .unit-marker.selected .unit-box svg path,
+  .unit-marker.selected .unit-box svg rect,
+  .unit-marker.selected .unit-box svg circle,
+  .unit-marker.selected .unit-box svg line,
+  .unit-marker.selected .unit-box svg polygon,
+  .unit-marker.selected .unit-box svg polyline {
+    stroke: #ffffff !important;
+  }
+  .unit-tag {
+    margin-top: 2px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .unit-marker.selected .unit-tag {
+    background: #facc15;
+    color: #0f172a;
+    font-weight: 800;
+  }
+  @media (max-width: 560px) {
+    .unit-tag { font-size: 0.52rem; padding: 0.5px 3px; }
+  }
+
+  /* BRIEF RIGHT-HAND INTEL CARD */
+  .intel-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px; box-shadow: var(--shadow);
+    position: sticky; top: 68px;
+  }
+  .intel-cat {
+    display: inline-block; font-size: 0.68rem; font-weight: 800;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 5px;
+    background: var(--blue-bg); color: var(--blue); margin-bottom: 5px;
+  }
+  .intel-title { font-size: 1.08rem; font-weight: 800; color: var(--text-main); margin-bottom: 2px; }
+  .intel-sub { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; }
+
+  /* 3 COMPACT KEY STAT BOXES */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
+  }
+  .stat-chip {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 5px; text-align: center;
+  }
+  .stat-val { font-size: 0.95rem; font-weight: 800; color: var(--blue); display: block; }
+  .stat-lbl { font-size: 0.62rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; }
+
+  .short-bullets { list-style: none; margin-bottom: 10px; }
+  .short-bullets li {
+    position: relative; padding-left: 13px; margin-bottom: 5px;
+    font-size: 0.8rem; color: var(--text-sec);
+  }
+  .short-bullets li strong { color: var(--text-main); }
+  .short-bullets li::before {
+    content: "•"; position: absolute; left: 2px; color: var(--blue); font-weight: 900;
+  }
+
+  .rifles-note {
+    background: var(--amber-bg); border: 1px solid #fde68a;
+    border-left: 4px solid var(--amber); border-radius: 7px;
+    padding: 8px 10px; font-size: 0.77rem; color: var(--text-main);
+  }
+  .rifles-note strong {
+    display: block; font-size: 0.67rem; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 2px; letter-spacing: 0.3px;
+  }
+
+  /* LEGEND & UNIT ROSTER */
+  .roster-box {
+    margin-top: 10px; border-top: 1px solid var(--border-light); padding-top: 9px;
+  }
+  .roster-title {
+    font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 5px;
+  }
+  .legend-pills {
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .leg-pill {
+    font-size: 0.66rem; font-weight: 700; padding: 3px 7px;
+    border-radius: 5px; background: var(--bg-subtle); border: 1px solid var(--border);
+    cursor: pointer; color: var(--text-sec);
+  }
+  .leg-pill:hover { background: #e2e8f0; color: var(--text-main); }
+
+  /* SVG ANIMATIONS */
+  .dash-slow { stroke-dasharray: 7 5; animation: dashAnim 9s linear infinite; }
+  .dash-fast { stroke-dasharray: 5 4; animation: dashAnim 3.2s linear infinite; }
+  @keyframes dashAnim { to { stroke-dashoffset: -180; } }
+
+  /* TAB 2: PLATOON ePOINTS SHOP */
+  .shop-top {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: center;
+  }
+  @media (max-width: 820px) { .shop-top { grid-template-columns: 1fr; } }
+  .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .w-box {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px; text-align: center;
+  }
+  .w-val { font-size: 1.3rem; font-weight: 800; }
+  .w-lbl { font-size: 0.66rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+  .shop-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; align-items: start; }
+  @media (max-width: 920px) { .shop-layout { grid-template-columns: 1fr; } }
+  .panel-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px; box-shadow: var(--shadow);
+  }
+  .earn-btn {
+    width: 100%; background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 11px; margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.79rem; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  .earn-btn:hover { background: var(--green-bg); border-color: #86efac; }
+  .earn-pts {
+    background: #dcfce7; color: var(--green); border: 1px solid #86efac;
+    padding: 2px 7px; border-radius: 5px; font-weight: 800; font-size: 0.73rem; white-space: nowrap;
+  }
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 9px; margin-top: 10px; }
+  .item-card {
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .buy-btn {
+    background: var(--blue); color: #fff; border: none;
+    padding: 5px 10px; border-radius: 5px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+
+  /* TAB 3: SUMMARY CARDS */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .sum-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px; box-shadow: var(--shadow);
+  }
+  .sum-card h3 { font-size: 0.94rem; font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+  .sum-card ul { padding-left: 16px; font-size: 0.81rem; color: var(--text-sec); }
+  .sum-card li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="dot"></div>
+    <h1>UKRAINE 2026 // TACTICAL SATELLITE WALKTHROUGH</h1>
+    <span class="mono">46 CLICKABLE UNITS</span>
+  </div>
+  <div class="nav-tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('map-view', this)">1. Interactive Frontline Maps</button>
+    <button type="button" class="tab-btn" onclick="switchTab('epoints-view', this)">2. Platoon "ePoints" Shop</button>
+    <button type="button" class="tab-btn" onclick="switchTab('summary-view', this)">3. All 6 Tactical Areas</button>
+  </div>
+</header>
+
+  <p style="max-width:1460px;margin:0 auto;padding:8px 16px 0;font-size:0.8rem;color:#64748b;">
+    Educational illustration based on public reporting of the Kupyansk sector. The icons are a schematic overlay, not claimed positions or named units.
+  </p>
+
+
+<!-- ==================== VIEW 1: SATELLITE MAPS & WALKTHROUGH ==================== -->
+<section id="map-view" class="view-section active">
+
+  <!-- SWITCH BETWEEN 3-LINE TRENCH SYSTEM & KUPYANSK ARMOURED ASSAULT -->
+  <div class="map-switcher">
+    <button type="button" class="sec-btn active" id="btn-map-trench" onclick="switchMap('trench')">
+      <div>
+        <div class="sec-title">🛡️ Map 1: The 3 Lines of Trenches (What Each Looks Like &amp; Life Inside)</div>
+        <div class="sec-sub">1st Line hidden-opening burrows (0–500m), 2nd Line Drone Bunkers (1–3km) &amp; 3rd Line 120mm/Rear (4–10km)</div>
+      </div>
+      <span class="sec-count mono" style="color:var(--green);">24 UNITS ON MAP</span>
+    </button>
+
+    <button type="button" class="sec-btn assault-btn" id="btn-map-assault" onclick="switchMap('assault')">
+      <div>
+        <div class="sec-title">⚔️ Map 2: Kupyansk Armoured Infantry Assault (Walk the Attack Through)</div>
+        <div class="sec-sub">Tens of Warrior/IFVs (100% cage armour), hundreds of drone teams, tiny infantry force &amp; horizontal C2</div>
+      </div>
+      <span class="sec-count mono" style="color:var(--blue);">22 UNITS ON MAP</span>
+    </button>
+  </div>
+
+  <!-- LOGICAL WALKTHROUGH BAR (3 TRENCH LINES OR 5 ASSAULT PHASES) -->
+  <div class="walkthrough-bar">
+    <div class="wt-top">
+      <span class="wt-label" id="wt-header-title">🛡️ INSPECT THE 3 LINES OF TRENCHES (OR TAP ANY ICON ON THE SATELLITE MAP):</span>
+      <button type="button" class="next-step-btn" onclick="nextPhase()">Next ▶</button>
+    </div>
+    <div class="wt-steps" id="wt-steps-container"></div>
+    <div class="wt-banner" id="wt-banner-text"></div>
+  </div>
+
+  <!-- SATELLITE MAP + CONCISE BRIEFING CARD -->
+  <div class="main-grid">
+    <div class="map-card">
+      <div class="gmaps-hud-top">
+        <div class="hud-pill mono" id="hud-title">🛰️ SATELLITE VIEW // 3-LINE TRENCH SYSTEM (Kupyansk sector, illustrative)</div>
+        <div class="hud-pill mono" id="hud-sub">Tap any Trench Pit, Drone Team, UGV, or Warrior IFV</div>
+      </div>
+
+      <div class="sat-stage">
+        <!-- Esri World Imagery of the wider Kupyansk sector (illustrative background; loads if online) -->
+        <div class="tile-grid" id="esri-tiles"></div>
+
+        <!-- Ultra-Detailed Photorealistic Aerial Photograph Canvas (instant base layer) -->
+        <canvas id="sat-canvas" width="1120" height="700"></canvas>
+
+        <!-- Dynamic Vectors (Trench Belts, Drone Nets, Assault Arrows, Mortar Arcs, UGV Routes) -->
+        <svg id="tactical-svg" viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- 22 Clickable Individual Military Symbols -->
+        <div class="units-layer" id="units-layer"></div>
+      </div>
+
+      <div class="gmaps-hud-bottom mono">
+        <div>Satellite imagery: Esri World Imagery, Kupyansk sector (illustrative overlay, not claimed positions) | Warrior IFV &amp; NATO symbols</div>
+        <div>Scale: ━━━ 250m</div>
+      </div>
+    </div>
+
+    <!-- RIGHT-HAND BRIEF PANEL (FEWER WORDS, PUNCHY STATS) -->
+    <div class="intel-card">
+      <span class="intel-cat" id="card-cat">1ST LINE OF TRENCHES // ZERO LINE</span>
+      <div class="intel-title" id="card-title">Hidden-Opening Pit</div>
+      <div class="intel-sub mono" id="card-sub">1ST LINE (0–500M) | 1–4 MAN FIRETEAM</div>
+
+      <div class="stat-strip" id="card-stats"></div>
+
+      <ul class="short-bullets" id="card-bullets"></ul>
+
+      <div class="rifles-note" id="card-note"></div>
+
+      <div class="roster-box">
+        <div class="roster-title">Quick-Select Units on This Map:</div>
+        <div class="legend-pills" id="legend-pills"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 2: EXPANDED PLATOON "ePOINTS" SHOP ==================== -->
+<section id="epoints-view" class="view-section">
+  <div class="shop-top">
+    <div>
+      <span class="intel-cat" style="background:var(--green-bg); color:var(--green);">PROCUREMENT &amp; ePOINTS // LOWEST-LEVEL PURCHASING</span>
+      <h2 style="font-size:1.15rem; margin-bottom:4px;">Platoon Procurement &amp; "ePoints" Simulator</h2>
+      <p style="font-size:0.82rem; color:var(--text-sec);">
+        In many Bn/BTGs, the <strong>CO runs procurement full-time</strong> while a <strong>Battle Captain runs the warfighting</strong>. Individual soldiers and platoons buy their own drones. The Army-wide <strong>ePoints system</strong> rewards verified kill videos with points to buy kit directly—loved by troops, and priceless to the state because the <strong>combat data harvested from verified strike footage</strong> is too valuable to pass up.
+      </p>
+    </div>
+    <div class="wallet-grid">
+      <div class="w-box" style="background:var(--green-bg); border-color:#86efac;">
+        <div class="w-val mono" style="color:var(--green);" id="shop-pts">60 ePTS</div>
+        <div class="w-lbl">Unit Balance</div>
+      </div>
+      <div class="w-box" style="background:var(--blue-bg); border-color:#bfdbfe;">
+        <div class="w-val mono" style="color:var(--blue);" id="shop-ready">40%</div>
+        <div class="w-lbl">Readiness</div>
+      </div>
+      <div class="w-box" style="background:var(--amber-bg); border-color:#fde68a;">
+        <div class="w-val mono" style="color:var(--amber);" id="shop-clips">4 Clips</div>
+        <div class="w-lbl">Strike Data Logs</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+    <div class="panel-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h3 style="font-size:0.92rem; margin:0;">1. Log Verified Strike Footage (Harvest Combat Data)</h3>
+        <button type="button" onclick="resetShopToZero()" style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:5px 10px; border-radius:6px; font-size:0.74rem; font-weight:800; cursor:pointer; white-space:nowrap;">🔄 Reset All to 0</button>
+      </div>
+      <button type="button" class="earn-btn" onclick="addPts(6, 'Russian infantry neutralised by FPV')">
+        <span>🎯 FPV Strike on Enemy Trench Position</span><span class="earn-pts mono">+6 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(10, 'Piston Moped drone shot down')">
+        <span>🛩️ Shoot Down 110mph Piston "Moped" Drone (.50 cal / Interceptor)</span><span class="earn-pts mono">+10 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(12, 'UGV CASEVAC & resupply run')">
+        <span>🤖 Complete UGV Resupply &amp; CASEVAC Run</span><span class="earn-pts mono">+12 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(15, 'Bought Russian UXO from neighbouring unit AO')">
+        <span>💣 Buy Unexploded Russian Munition from Neighbouring Unit AO</span><span class="earn-pts mono">+15 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(25, 'Enemy IFV damaged during Kupyansk shaping')">
+        <span>💥 Heavy Bomber Hit on Enemy Armour</span><span class="earn-pts mono">+25 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(40, 'Destroyed Russian Tank')">
+        <span>🔥 Destroy Enemy Tank (Verified Video)</span><span class="earn-pts mono">+40 ePTS</span>
+      </button>
+      <button type="button" class="earn-btn" onclick="addPts(50, 'Destroyed Russian EW system')">
+        <span>📡 Destroy Enemy EW Jammer</span><span class="earn-pts mono">+50 ePTS</span>
+      </button>
+      <div id="shop-log" class="mono" style="margin-top:10px; padding:9px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:7px; font-size:0.76rem;">
+        [ePOINTS LOG]: Ready. Click a mission above or spend points on kit.
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3 style="font-size:0.92rem; margin-bottom:4px;">2. Spend ePoints / Platoon Funds on Kit</h3>
+      <div class="items-grid" id="shop-items"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW 3: ALL 6 TACTICAL AREAS (CONCISE SUMMARY) ==================== -->
+<section id="summary-view" class="view-section">
+  <div class="summary-grid">
+    <div class="sum-card">
+      <h3>1. UAS &amp; UGVs (Remote → Autonomous)</h3>
+      <ul>
+        <li><strong>80% of all kills by UAV</strong> (constant 2024–2026); <strong>4:1 drone-to-person ratio</strong> (more drone operators than riflemen).</li>
+        <li>Every Coy has an <strong>ISR &amp; FPV Platoon</strong>; every Bn has a <strong>Strike Drone Coy</strong> and a <strong>UGV Coy</strong> (for CASEVAC &amp; resupply, not strike).</li>
+        <li>One formation has fielded a dedicated <strong>strike UGV company</strong>, which is unusual. Bad weather is good weather for UGVs because flying drones are grounded.</li>
+        <li><strong>Thermal Crossover:</strong> Units stopped moving at night due to thermal drones and move at thermal crossover (though day/night/crossover has shifted back and forth as tech changed).</li>
+        <li><strong>2026–27 AI Transition:</strong> <em>"Most of what we do, they do remotely. Most of what they do remotely, they'll soon be doing autonomously."</em></li>
+        <li><strong>FFID Unsolved:</strong> Friend-or-Foe ID for UAS remains unsolved (lots of friendly fire).</li>
+      </ul>
+    </div>
+
+    <div class="sum-card">
+      <h3>2. "The Everything Soldier", IFVs &amp; Kupyansk</h3>
+      <ul>
+        <li><strong>1–4 Man Fireteam:</strong> Only unit of manoeuvre outside big counterattacks (even assaulting trenches with a fireteam/small section). Never as many people in a trench as you would see in a continuous open slit trench.</li>
+        <li><strong>100% of IFVs have cage armour</strong>, move under a constant overhead drone net, and ferry heavy bomber teams to ~10km.</li>
+        <li><strong>Role Fluidity:</strong> Because armoured ops take so long to plan, armoured infantrymen are shipped off to work as regular infantry, drone operators, or air defence—then pulled back when an op is ready.</li>
+        <li><strong>Kupyansk Case Study &amp; 1973 YKW:</strong> Tiny infantry force + tens of IFVs + hundreds of drone teams vs. hundreds of Russians. Slow, methodical shaping—unlike crossing 15km in 36 hrs on Salisbury Plain. Mirrors 1973 Yom Kippur War (clearing ATGM threats so armour can succeed).</li>
+      </ul>
+    </div>
+
+    <div class="sum-card">
+      <h3>3. Fires, Camouflage &amp; Adaptability</h3>
+      <ul>
+        <li><strong>120mm Mortars Only:</strong> 82mm mortars have been completely dropped.</li>
+        <li><strong>Hidden-opening pits:</strong> Integral combat engineers focus on camouflage, concealment, and protection—building concealed pits with hidden mechanical openings.</li>
+        <li><strong>Bottom-Up Learning:</strong> From day one, soldiers used YouTube videos in the trenches to teach themselves how to operate Javelins before engaging Russian armour.</li>
+      </ul>
+    </div>
+
+    <div class="sum-card">
+      <h3>4. Horizontal C2 ("The Rifles Way")</h3>
+      <ul>
+        <li><strong>Horizontal Coordination:</strong> Formal chain of command is largely ignored in contact. A CO, OC, or PC messages a mate a few km away directly without asking permission.</li>
+        <li><strong>Example:</strong> Enemy gets extra EW before your assault → PC's mate from training 2km away sends over two EW whizz guys for a couple of days, then they go back.</li>
+        <li><strong>Extreme Fluidity:</strong> e.g., an Aussie volunteer doing trench fighting, then CMT, then air defence in the space of a couple of weeks.</li>
+        <li><strong>Live Target Sharing:</strong> a chat app &amp; a video-call app groups.</li>
+        <li><strong>Small BTGs &amp; Corps:</strong> Integral Cyber, EW, ISR, FPV, mid-strike &amp; data analysts (some roving BTGs just cause chaos). 3–5 brigades per Corps; experienced formations at corps level loan strong officers across brigades.</li>
+      </ul>
+    </div>
+
+    <div class="sum-card">
+      <h3>5. Split HQ, Procurement &amp; ePoints</h3>
+      <ul>
+        <li><strong>CO vs. Battle Captain:</strong> In many/most Bn/BTGs, the <strong>CO runs procurement full-time</strong> while a <strong>Battle Captain runs the warfighting</strong>.</li>
+        <li><strong>Lowest-Level Buying:</strong> Soldiers and platoons buy their own drones. Occasionally units buy unexploded Russian munitions from neighbouring AOs to strip into smaller drone bombs.</li>
+        <li><strong>ePoints Value = Data:</strong> Verified kill clips earn points for kit, but the real strategic value is harvesting combat data.</li>
+      </ul>
+    </div>
+
+    <div class="sum-card">
+      <h3>6. Air Defence (Armoured Inf Secondary Role)</h3>
+      <ul>
+        <li>Armoured infantry soldiers likely spend significant time on air defence when not on armoured missions.</li>
+        <li><strong>Piston "Mopeds" (500cc):</strong> ~110mph, 30–50kg warhead, 5+ min warning. <strong>80–90% shot down</strong> by outskirts teams, roving .50 cal pick-ups, interceptor drones &amp; MiG-29s.</li>
+        <li><strong>Jet Shaheds:</strong> Chinese mini-jets, 200–300mph, 30–50kg warhead, loop around cities.</li>
+        <li><strong>Ballistic/Supersonic Missiles:</strong> 2,000–5,000mph, 100–500kg warhead, 1–3 min warning.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ============================================================================
+  // MILITARY SVG ICONS (WARRIOR IFV WITH CAGE ARMOUR, DRONES, PITS, MORTARS, EW)
+  // ============================================================================
+  function getUnitSvg(type, color) {
+    if (type === 'ifv') {
+      return `<svg width="34" height="22" viewBox="0 0 34 22">
+        <rect x="2" y="2" width="30" height="18" rx="2" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="2,1.5"/>
+        <path d="M5 14 L9 9 L23 9 L27 14 Z" fill="${color}" opacity="0.25" stroke="${color}" stroke-width="1.6"/>
+        <rect x="12" y="5" width="8" height="4" fill="${color}" stroke="${color}" stroke-width="1.2"/>
+        <line x1="20" y1="7" x2="30" y2="7" stroke="${color}" stroke-width="2"/>
+        <rect x="6" y="14" width="20" height="4" rx="2" fill="none" stroke="${color}" stroke-width="1.6"/>
+      </svg>`;
+    }
+    if (type === 'fpv') {
+      return `<svg width="24" height="20" viewBox="0 0 24 20">
+        <line x1="5" y1="5" x2="19" y2="15" stroke="${color}" stroke-width="2"/>
+        <line x1="19" y1="5" x2="5" y2="15" stroke="${color}" stroke-width="2"/>
+        <circle cx="5" cy="5" r="3" fill="none" stroke="${color}" stroke-width="1.5"/>
+        <circle cx="19" cy="5" r="3" fill="none" stroke="${color}" stroke-width="1.5"/>
+        <circle cx="5" cy="15" r="3" fill="none" stroke="${color}" stroke-width="1.5"/>
+        <circle cx="19" cy="15" r="3" fill="none" stroke="${color}" stroke-width="1.5"/>
+        <circle cx="12" cy="10" r="2.5" fill="${color}"/>
+      </svg>`;
+    }
+    if (type === 'bomber') {
+      return `<svg width="26" height="22" viewBox="0 0 26 22">
+        <polygon points="13,3 22,8 22,15 13,20 4,15 4,8" fill="${color}" opacity="0.2" stroke="${color}" stroke-width="1.8"/>
+        <circle cx="13" cy="11.5" r="3.5" fill="${color}"/>
+        <line x1="4" y1="11.5" x2="22" y2="11.5" stroke="${color}" stroke-width="1.6"/>
+      </svg>`;
+    }
+    if (type === 'inf') {
+      return `<svg width="26" height="18" viewBox="0 0 26 18">
+        <rect x="2" y="2" width="22" height="14" fill="none" stroke="${color}" stroke-width="1.8"/>
+        <line x1="2" y1="2" x2="24" y2="16" stroke="${color}" stroke-width="1.8"/>
+        <line x1="24" y1="2" x2="2" y2="16" stroke="${color}" stroke-width="1.8"/>
+      </svg>`;
+    }
+    if (type === 'pit') {
+      return `<svg width="26" height="18" viewBox="0 0 26 18">
+        <path d="M3 14 L23 14 M6 14 L6 9 L20 9 L20 14" fill="none" stroke="${color}" stroke-width="1.8"/>
+        <line x1="5" y1="8" x2="21" y2="4" stroke="${color}" stroke-width="2.2"/>
+      </svg>`;
+    }
+    if (type === 'ugv') {
+      return `<svg width="26" height="18" viewBox="0 0 26 18">
+        <rect x="5" y="5" width="16" height="6" rx="1" fill="${color}" opacity="0.25" stroke="${color}" stroke-width="1.6"/>
+        <rect x="3" y="11" width="20" height="4" rx="2" fill="none" stroke="${color}" stroke-width="1.8"/>
+        <line x1="13" y1="5" x2="13" y2="2" stroke="${color}" stroke-width="1.8"/>
+      </svg>`;
+    }
+    if (type === 'mortar') {
+      return `<svg width="24" height="18" viewBox="0 0 24 18">
+        <circle cx="12" cy="13" r="3" fill="none" stroke="${color}" stroke-width="1.8"/>
+        <line x1="12" y1="10" x2="12" y2="3" stroke="${color}" stroke-width="2"/>
+        <polyline points="9,6 12,3 15,6" fill="none" stroke="${color}" stroke-width="1.8"/>
+      </svg>`;
+    }
+    if (type === 'ew') {
+      return `<svg width="26" height="18" viewBox="0 0 26 18">
+        <rect x="2" y="2" width="22" height="14" fill="none" stroke="${color}" stroke-width="1.8"/>
+        <polyline points="4,12 9,6 14,11 22,5" fill="none" stroke="${color}" stroke-width="1.8"/>
+      </svg>`;
+    }
+    if (type === 'pc') {
+      return `<svg width="26" height="20" viewBox="0 0 26 20">
+        <rect x="3" y="2" width="20" height="12" rx="1.5" fill="${color}" opacity="0.22" stroke="${color}" stroke-width="1.8"/>
+        <line x1="9" y1="14" x2="9" y2="17" stroke="${color}" stroke-width="1.8"/>
+        <line x1="17" y1="14" x2="17" y2="17" stroke="${color}" stroke-width="1.8"/>
+        <line x1="6" y1="17" x2="20" y2="17" stroke="${color}" stroke-width="2"/>
+      </svg>`;
+    }
+    if (type === 'ru') {
+      return `<svg width="22" height="20" viewBox="0 0 22 20">
+        <polygon points="11,2 20,10 11,18 2,10" fill="${color}" opacity="0.28" stroke="${color}" stroke-width="1.8"/>
+        <circle cx="11" cy="10" r="2.2" fill="${color}"/>
+      </svg>`;
+    }
+    return '';
+  }
+
+  // ============================================================================
+  // DATA: MAP 1 (3 LINES OF TRENCHES) & MAP 2 (KUPYANSK ARMOURED ASSAULT)
+  // ============================================================================
+  const MAPS = {
+    trench: {
+      title: "🛰️ SATELLITE VIEW // THE 3 LINES OF TRENCHES (Kupyansk sector, illustrative)",
+      sub: "22 Clickable Units — Tap any Trench Line above or any Unit Icon on the map",
+      headerTitle: "🛡️ SELECT EACH TRENCH LINE TO SEE WHAT IT LOOKS LIKE & WHAT LIFE IS LIKE INSIDE:",
+      phases: [
+        {
+          num: "1st Line (0–500m)", name: "The 'Zero Line' Burrows",
+          looksLike: "NOT a long continuous open slit trench (like a long continuous open slit trench) because open trenches funnel FPVs and dropped grenades. Instead: isolated 1–4 man underground burrows dug into shattered tree roots, built by integral combat engineers with hinged thermal-camo roofs that flip open only for seconds. Zero spoil heaps or litter outside.",
+          lifeLike: "1–4 men living underground in silence for days/weeks. You never stand on a firestep scanning by eye—you watch a tablet feed from the 2nd Line ISR drone and only open the lid if enemy infantry walk right up. Rotations happen strictly during thermal crossover (dawn/dusk); water, ammo, and batteries arrive by UGV or heavy bomber drop.",
+          focusIds: ['t1_pit1', 't1_pit2', 't1_pit3', 't1_jav', 'ugv_casevac1', 'ugv_log1', 'ru_trench1', 'ru_trench2'],
+          selectId: 't1_pit1'
+        },
+        {
+          num: "2nd Line (1–3km)", name: "Drone Bunkers, Gaming PC & UGV Relay",
+          looksLike: "Deep zig-zag trenches and heavy timber-lined subterranean bunkers (blindazhi) hidden inside thicker posadka treelines, covered with overhead anti-FPV fishing nets/chicken-wire tunnels. Coaxial cables and satellite-internet leads run 100m away into distant trees so Russian artillery/glide bombs hunting the antenna don't hit the bunker.",
+          lifeLike: "The 'engine room' of the front—more people operate drones here than riflemen on the 1st Line. Inside LED-lit underground bunkers with commercial satellite internet and portable power stations, crews fly FPVs over ordinary chat and video-call apps, UGVs roll up delivering energy drinks and vape supplies, and off-shift lads literally sit underground playing a video game on a gaming PC.",
+          focusIds: ['t2_fpv1', 't2_fpv2', 't2_strike_coy', 't2_wot_pc', 'ugv_monster', 't2_ew', 'ugv_casevac1', 'ugv_log2'],
+          selectId: 't2_fpv1'
+        },
+        {
+          num: "3rd Line (4–10km)", name: "120mm Fires, IFV Hides & BTG HQ",
+          looksLike: "Deeply recessed 120mm mortar pits (82mm completely dropped) with pull-back camo roofs, bulldozer-dug timber vehicle hides for cage-armoured IFVs ferrying heavy bombers to the ~10km line, cellar munition workshops converting salvaged UXO, and dispersed Small BTG command & data centres.",
+          lifeLike: "Where units refit on rotation, charge stacks of drone batteries, 3D-print fins for salvaged Russian UXO, and test 2026–27 AI weapons. In the Small BTG HQ, the Battle Captain runs the warfighting on a video-call app/DELTA while the CO works full-time on procurement—and off-mission armoured infantry crews hunt 110mph 'Moped' drones on outskirts Air Defence.",
+          focusIds: ['t3_mortar1', 't3_mortar2', 't3_ifv_taxi', 't3_ai_lab', 't3_uxo', 'ad_pickup', 'ad_inter', 'btg_c2_hq'],
+          selectId: 't3_mortar1'
+        }
+      ],
+      units: {
+        // 1ST LINE (ZERO LINE)
+        t1_pit1: {
+          x: 265, y: 215, type: 'pit', tag: '1st Line: Hidden-Opening Pit', color: '#dc2626',
+          cat: '1ST LINE OF TRENCHES // ZERO LINE (0–500M)',
+          title: '1st Line: Hidden-Opening Pit',
+          sub: 'WHAT IT LOOKS LIKE & LIFE INSIDE | 1–4 MAN FIRETEAM',
+          stats: [['1–4 Men', 'Max Team Size'], ['Hidden', 'Mechanical Roof'], ['0', 'Open Trench']],
+          bullets: [
+            '<strong>What It Looks Like:</strong> Isolated underground burrow dug into tree roots by integral engineers, with a hinged thermal-shielded lid. Not a crowded, continuous open slit trench.',
+            '<strong>What Life Is Like:</strong> 1–4 men stay sealed underground watching ISR feeds on a phone/tablet, rotating only at thermal crossover and resupplied by UGV or drone drop.'
+          ],
+          note: 'Outside of major counterattacks, the 1–4 man fireteam is the only unit of manoeuvre—even when assaulting trenches.'
+        },
+        t1_pit2: {
+          x: 255, y: 355, type: 'inf', tag: '1st Line: 1–4 Man Fireteam', color: '#dc2626',
+          cat: '1ST LINE OF TRENCHES // LIFE ON ZERO LINE',
+          title: '1st Line: 1–4 Man Fireteam Burrow',
+          sub: 'ISOLATED FIGHTING POSITION | THERMAL CROSSOVER ROTATION',
+          stats: [['1–4 Men', 'Only Unit'], ['Thermal', 'Crossover Move'], ['UGV', 'Resupplied']],
+          bullets: [
+            '<strong>What It Looks Like:</strong> Small, unconnected 2–4 man scrape hidden under roots and thermal blankets—no visible spoil heaps or rubbish.',
+            '<strong>What Life Is Like:</strong> You cannot step outside at night (thermal drones) or day (optical FPVs). Movement happens at thermal crossover (though day/night/crossover has shifted back and forth as tech evolved).'
+          ],
+          note: 'Because of the UAS threat, trenches are never packed with soldiers like a long continuous open slit trench.'
+        },
+        t1_pit3: {
+          x: 270, y: 495, type: 'pit', tag: '1st Line: Southern Burrow', color: '#dc2626',
+          cat: '1ST LINE OF TRENCHES // CONCEALMENT',
+          title: '1st Line: Camouflaged Listening & Firing Burrow',
+          sub: 'SOUTHERN POSADKA | ENGINEER PROTECTION',
+          stats: [['4:1', 'Drone:Man'], ['80%', 'UAV Kills'], ['FFID', 'Unsolved']],
+          bullets: [
+            '<strong>What It Looks Like:</strong> Flush with the ground; firing slit angled to prevent FPV drones flying in.',
+            '<strong>What Life Is Like:</strong> Unsolved FFID (Friend-or-Foe ID) means lots of friendly fire—troops stay under cover and let 2nd Line drones fight the battle.'
+          ],
+          note: 'Every unit has integral engineers focused full-time on camouflage, concealment, and protection.'
+        },
+        t1_jav: {
+          x: 295, y: 285, type: 'inf', tag: '1st Line: YouTube Javelin Pit', color: '#dc2626',
+          cat: '1ST LINE // BOTTOM-UP ADAPTABILITY',
+          title: '1st Line: Javelin Team (Taught via YouTube)',
+          sub: 'ZERO LINE | RAPID SELF-ORGANISATION',
+          stats: [['YouTube', 'Trench Training'], ['1–4 Men', 'Fireteam'], ['Bottom-Up', 'Initiative']],
+          bullets: [
+            '<strong>Self-Taught Under Fire:</strong> From the first days of the war, soldiers literally used YouTube videos in the trenches to teach themselves how to operate Javelins before engaging Russian armour.'
+          ],
+          note: 'Shows the culture of immediate bottom-up problem solving on the Zero Line.'
+        },
+
+        // 2ND LINE (1–3KM POSADKA DRONE HIDES)
+        t2_fpv1: {
+          x: 455, y: 185, type: 'fpv', tag: '2nd Line: Coy FPV Platoon', color: '#16a34a',
+          cat: '2ND LINE OF TRENCHES (1–3KM) // COY FPV PLATOON',
+          title: '2nd Line: Infantry Company Integral FPV Platoon',
+          sub: 'WHAT IT LOOKS LIKE & LIFE INSIDE | 80% OF ALL KILLS',
+          stats: [['80%', 'Kills by UAV'], ['4:1', 'Drone:Person'], ['Every Coy', 'Has FPV Pl']],
+          bullets: [
+            '<strong>What the 2nd Line Looks Like:</strong> Deep timber-lined underground bunkers (<em>blindazhi</em>) with anti-FPV netting over walkways and antenna cables wired 100m away into trees.',
+            '<strong>What Life Is Like:</strong> More people operate drones here than riflemen on the 1st Line. Pilots sit underground in FPV goggles launching strikes that cause 80% of all kills.'
+          ],
+          note: 'Every single infantry company has its own integral ISR and FPV platoon.'
+        },
+        t2_fpv2: {
+          x: 465, y: 315, type: 'fpv', tag: '2nd Line: Coy ISR Platoon', color: '#16a34a',
+          cat: '2ND LINE OF TRENCHES (1–3KM) // COY ISR PLATOON',
+          title: '2nd Line: Company Integral ISR Platoon Bunker',
+          sub: 'SUBTERRANEAN COMMAND POST | CHAT AND VIDEO-CALL APPS',
+          stats: [['24/7', 'ISR Overwatch'], ['a chat app', '& Meet C2'], ['FFID', 'Unsolved']],
+          bullets: [
+            '<strong>What It Looks Like:</strong> Underground bunker lined with monitors, portable power stations battery banks, and commercial satellite internet terminals.',
+            '<strong>What Life Is Like:</strong> Crew flies 24/7 overwatch over the 1st Line burrows and shares live targets in a chat app and a video-call app groups.'
+          ],
+          note: 'Formal chain of command is bypassed so FPVs hit targets within seconds.'
+        },
+        t2_strike_coy: {
+          x: 450, y: 430, type: 'bomber', tag: '2nd Line: Bn Strike Drone Coy', color: '#16a34a',
+          cat: '2ND LINE (1–3KM) // BATTALION STRIKE DRONE COY',
+          title: '2nd Line: Battalion Dedicated Strike Drone Company',
+          sub: 'HEAVY & MID-STRIKE BUNKER | ePOINTS LOGGING',
+          stats: [['Every Bn', 'Strike Coy'], ['ePoints', 'Earned Here'], ['Data', 'Top Priority']],
+          bullets: [
+            '<strong>Battalion-Level Punch:</strong> Every battalion has a dedicated Strike Drone Company alongside its UGV Company.',
+            '<strong>Life Inside:</strong> Pilots prep heavy bombers and FPVs (many bought by the platoon itself) and upload verified kill clips for ePoints.'
+          ],
+          note: 'Every verified strike video feeds combat data back to the state.'
+        },
+        t2_wot_pc: {
+          x: 440, y: 500, type: 'pc', tag: '2nd Line: a video game on PC', color: '#16a34a',
+          cat: '2ND LINE BUNKER LIFE // SATCOM AND A GAMING PC',
+          title: '2nd Line Bunker: Playing a video game on PC',
+          sub: 'DEEP TIMBER BLINDAZH | SATCOM + PORTABLE POWER',
+          stats: [['commercial satellite internet', 'High-Speed Net'], ['Gaming PC', 'In Dugout'], ['2nd Line', '1–3km Depth']],
+          bullets: [
+            '<strong>What Life Is Actually Like:</strong> Because 2nd Line underground bunkers have high-speed commercial satellite internet internet, generators/portable power stations battery banks, and big monitors for drone feeds, off-shift soldiers literally sit underground playing <strong>a video game on PC</strong> between real missions.',
+            '<strong> surreal Contrast:</strong> You can be 2km from the Russians, sat under 3 layers of logs and earth, gaming on a PC while the lad next to you flies a real FPV strike.'
+          ],
+          note: 'Shows the surreal contrast between the grim 1–4 man Zero Line burrows and the wired-up 2nd Line drone bunkers.'
+        },
+        ugv_monster: {
+          x: 535, y: 245, type: 'ugv', tag: 'UGV: Energy-drink &amp; supplies run', color: '#0f766e',
+          cat: '2ND LINE RESUPPLY // MORALE & ESSENTIALS UGV',
+          title: 'UGV Bringing Energy Drinks and Supplies to the 2nd Line',
+          sub: '3RD TO 2ND LINE TRACK | ESSENTIAL DRONE-CREW FUEL',
+          stats: [['Energy', 'Drinks'], ['Vape Juice', '& Batteries'], ['UGV', 'Delivery']],
+          bullets: [
+            '<strong>The Real Frontline Fuel:</strong> Alongside drone batteries and ammo, UGVs trundle into the 2nd Line trenches carrying crates of <strong>energy drinks and vape supplies</strong> to keep the underground drone platoons and bunker crews running 24/7.',
+            '<strong>Zero Unnecessary Foot Movement:</strong> Even between the 3rd and 2nd lines, using a UGV for morale/resupply runs saves soldiers from exposing themselves on open tracks.'
+          ],
+          note: 'The 2026 Ukrainian trench diet runs almost entirely on energy drinks, vape juice, and commercial satellite internet.'
+        },
+        t2_ew: {
+          x: 485, y: 575, type: 'ew', tag: '2nd Line: Horizontal EW Team', color: '#0f766e',
+          cat: '2ND LINE // HORIZONTAL C2 ("THE RIFLES WAY")',
+          title: '2nd Line: Trench EW Bunker (Horizontal Support)',
+          sub: '2ND LINE TREELINE | DIRECT PEER-TO-PEER LOANS',
+          stats: [['Horizontal', 'Peer C2'], ['2 km', 'Mate Loan'], ['Rifles', 'Mindset']],
+          bullets: [
+            '<strong>Horizontal C2 in Practice:</strong> If the enemy across from you gets extra EW, a PC just messages his mate 2km away to borrow two EW whizz guys for a couple of days—no higher HQ permission needed.'
+          ],
+          note: 'Essentially implementing The Rifles way of doing things across the front line.'
+        },
+
+        // BATTALION UGV COMPANY (CASEVAC & RESUPPLY, NOT STRIKE)
+        ugv_casevac1: {
+          x: 365, y: 395, type: 'ugv', tag: 'Bn UGV: CASEVAC Robot', color: '#0f766e',
+          cat: 'BETWEEN 1ST & 2ND LINE // BATTALION UGV COY',
+          title: 'Battalion UGV Company — CASEVAC & Resupply',
+          sub: '0–3KM MUD TRACK | STRICTLY CASEVAC & RESUPPLY (NOT STRIKE)',
+          stats: [['CASEVAC', '& Resupply'], ['Bad Weather', '= UGV Weather'], ['Every Bn', 'Has UGV Coy']],
+          bullets: [
+            '<strong>Role:</strong> Every battalion has a dedicated UGV Company for CASEVAC and resupply (not strike — a dedicated strike UGV company is unusual).',
+            '<strong>Bad Weather Advantage:</strong> Bad weather is good weather for UGVs because flying drones are grounded.'
+          ],
+          note: 'Replaces 4-man human stretcher parties between the 1st and 2nd trench lines.'
+        },
+        ugv_log1: {
+          x: 375, y: 245, type: 'ugv', tag: 'Bn UGV: Resupply Robot', color: '#0f766e',
+          cat: 'BETWEEN 1ST & 2ND LINE // ROBOTIC LOGISTICS',
+          title: 'Resupply UGV Hauling Water & Ammo to 1st Line',
+          sub: 'NORTH TRACK | REMOTE → AUTONOMOUS',
+          stats: [['200 kg+', 'Payload'], ['2026', 'UGV Surge'], ['2027', 'Autonomous']],
+          bullets: [
+            '<strong>Feeding the 1st Line:</strong> Carries rations, water, and batteries from the 2nd Line bunkers up to the 1st Line burrows.',
+            '<strong>AI Transition:</strong> Most of what they do remotely today, they will soon be doing autonomously in 2027.'
+          ],
+          note: '2026 is seeing a major shift toward ground drones.'
+        },
+        ugv_log2: {
+          x: 555, y: 475, type: 'ugv', tag: '2nd Line: UGV Handover Bay', color: '#0f766e',
+          cat: '2ND LINE REAR // CASUALTY TRANSFER',
+          title: '2nd Line UGV CASEVAC Handover Dugout',
+          sub: '3KM BEHIND FRONT | MEDIC / CMT TRANSFER',
+          stats: [['3 km', 'Handover'], ['CMT', 'Stabilisation'], ['£3k 4x4', 'Evac Link']],
+          bullets: [
+            '<strong>How Wounded Get Out:</strong> UGV brings the casualty back from the 1st Line burrow to this 2nd Line dugout, where CMTs transfer them to a fast £3k 4x4 pick-up at thermal crossover.'
+          ],
+          note: 'Keeps vehicles and medics out of the 0–3km short-range FPV zone.'
+        },
+
+        // 3RD LINE & REAR (4–15KM)
+        t3_mortar1: {
+          x: 675, y: 175, type: 'mortar', tag: '3rd Line: 120mm Mortar Pit A', color: '#d97706',
+          cat: '3RD LINE OF TRENCHES (4–10KM) // 120MM MORTARS ONLY',
+          title: '3rd Line: Deep 120mm Mortar Pit (82mm Dropped)',
+          sub: 'WHAT IT LOOKS LIKE & LIFE INSIDE | 6KM STAND-OFF',
+          stats: [['120mm', 'Only Used'], ['0x 82mm', 'Completely Dropped'], ['6–8 km', 'Stand-Off']],
+          bullets: [
+            '<strong>What the 3rd Line Looks Like:</strong> Deeply excavated timber-and-earth gun pits with pull-back overhead camo frames, vehicle hides, and cellar workshops.',
+            '<strong>Why 120mm Only:</strong> 82mm mortars have been completely dropped—only 120mm mortars have the range and punch to survive and work from the 3rd Line.'
+          ],
+          note: 'Crews stay in adjacent deep bunkers until a fire mission comes over a video-call app.'
+        },
+        t3_mortar2: {
+          x: 685, y: 310, type: 'mortar', tag: '3rd Line: 120mm Mortar Pit B', color: '#d97706',
+          cat: '3RD LINE OF TRENCHES (4–10KM) // INDIRECT FIRES',
+          title: '3rd Line: 120mm Mortar Pit B (Live Drone Correction)',
+          sub: '3RD LINE TREELINE | VIDEO-CALL FIRE CONTROL',
+          stats: [['Live', 'Drone Stream'], ['120mm', 'Heavy Shell'], ['Concealed', 'Pit']],
+          bullets: [
+            '<strong>Life Inside:</strong> Mortar team watches the 2nd Line ISR drone stream live on a tablet, firing a few rounds and sliding the camo roof shut immediately.'
+          ],
+          note: 'Built by integral unit protection engineers.'
+        },
+        t3_ifv_taxi: {
+          x: 715, y: 435, type: 'ifv', tag: '3rd Line: IFV Bomber Taxi (10km)', color: '#1d4ed8',
+          cat: '3RD LINE (~10KM) // WARRIOR / IFV SYMBOL',
+          title: '3rd Line: Cage-Armoured IFV Ferrying Heavy Bombers',
+          sub: '~10KM BEHIND FRONT | DUG-IN VEHICLE HIDE',
+          stats: [['~10 km', 'Drop Line'], ['100%', 'Cage Armour'], ['Bomber', 'Taxi Role']],
+          bullets: [
+            '<strong>What It Looks Like:</strong> Bulldozer-dug vehicle pit lined with logs and covered in thermal netting.',
+            '<strong>Daily Role:</strong> 100% cage-armoured IFVs are used to ferry heavy bomber drone teams to ~10km behind the front line.'
+          ],
+          note: 'Between armoured assaults, crews are shipped off to work as infantry, drone pilots, or air defence.'
+        },
+        t3_ai_lab: {
+          x: 795, y: 245, type: 'fpv', tag: '3rd Line: 2026–27 AI Cell', color: '#6d28d9',
+          cat: '3RD LINE (4–10KM) // 2026–2027 AI TRANSITION',
+          title: '3rd Line: 2026 AI Weapons Testing Bunker',
+          sub: 'REMOTE → AUTONOMOUS | DEPLOYING WIDELY IN 2027',
+          stats: [['2026', 'Mass Testing'], ['2027', 'Deployment'], ['AI', 'Autonomous']],
+          bullets: [
+            '<strong>2026–27 AI Transition:</strong> Massive testing is happening throughout 2026 for widespread deployment in 2027 (in some units, many weapons are already AI-enabled).',
+            '<strong>The Basic Lesson:</strong> Most of what we do, they do remotely. Most of what they do remotely, they’ll soon be doing autonomously.'
+          ],
+          note: 'Combat data from ePoints feeds these autonomous systems.'
+        },
+        t3_uxo: {
+          x: 815, y: 375, type: 'ew', tag: '3rd Line: UXO & Platoon Buy', color: '#d97706',
+          cat: '3RD LINE (4–10KM) // LOWEST-LEVEL PROCUREMENT',
+          title: '3rd Line: Platoon Drone Buying & UXO Workshop',
+          sub: 'CELLAR LAB | STRIPPING NEIGHBOUR AO RUSSIAN UXO',
+          stats: [['Lowest', 'Level Buying'], ['UXO', 'Converted'], ['£3k 4x4', 'Workhorse']],
+          bullets: [
+            '<strong>Life in the 3rd Line Cellars:</strong> Individual soldiers and platoons buy their own drones, and <strong>£3,000 used pick-up trucks</strong> are the most useful vehicle on the front line for hauling kit between lines.',
+            '<strong>Salvaging UXO:</strong> Though not common, units have bought unexploded Russian munitions from neighbouring AOs to strip down into smaller drone bombs.'
+          ],
+          note: 'Bottom-up adaptability without waiting on central MOD supply.'
+        },
+
+        // AIR DEFENCE & BTG HQ (3x)
+        ad_pickup: {
+          x: 915, y: 525, type: 'ew', tag: 'Rear: .50 Cal Air Def (Mopeds)', color: '#2563eb',
+          cat: 'AIR DEFENCE // ARMOURED INF OFF-MISSION ROLE',
+          title: 'Armoured Infantry on Air Defence (.50 Cal Pick-Up)',
+          sub: 'OUTSKIRTS / REAR | 80–90% OF "MOPEDS" SHOT DOWN',
+          stats: [['80–90%', 'Mopeds Downed'], ['110 mph', '500cc Piston'], ['5+ Min', 'Warning']],
+          bullets: [
+            '<strong>Armoured Inf Secondary Role:</strong> Armoured infantry soldiers likely spend a lot of time on air defence when not being used on armoured missions.',
+            '<strong>Piston "Mopeds":</strong> 500cc two-stroke engines (~110mph, 30–50kg warhead, 5+ min warning); 80–90% are shot down using outskirts teams, roving .50 cal pick-ups, interceptor drones & MiG-29s.'
+          ],
+          note: '£3,000 used pick-ups are the ultimate frontline and outskirts workhorse.'
+        },
+        ad_inter: {
+          x: 935, y: 175, type: 'fpv', tag: 'Rear: Interceptor vs Jet Shahed', color: '#2563eb',
+          cat: 'AIR DEFENCE // JET SHAHEDS & BALLISTICS',
+          title: 'Interceptor Drone Team vs. Jet Shaheds',
+          sub: 'REAR AIR DEFENCE | 200–300MPH CHINESE JETS',
+          stats: [['200–300', 'mph Jet Shahed'], ['2k–5k', 'mph Ballistic'], ['1–3 Min', 'Ballistic Warn']],
+          bullets: [
+            '<strong>Jet-Powered Shaheds:</strong> Small mass-produced Chinese jet engines, 200–300mph, 30–50kg warhead, capable of looping around cities.',
+            '<strong>Ballistic/Supersonic Missiles:</strong> 2,000–5,000mph, 100–500kg warheads, giving only 1–3 minutes warning (sometimes impacting before alerts trigger).'
+          ],
+          note: 'Layered defence combines interceptor UAVs, mobile guns, and fighters.'
+        },
+        btg_c2_hq: {
+          x: 985, y: 345, type: 'ew', tag: 'Rear: BTG HQ (CO vs Battle Capt)', color: '#0f766e',
+          cat: 'SMALL BTG HQ // SPLIT COMMAND & DATA',
+          title: 'Small BTG HQ: CO Runs Procurement, Battle Capt Fights',
+          sub: '12–15KM REAR | DATA ANALYSTS & CORPS MENTORING',
+          stats: [['CO', 'Procurement'], ['Battle Capt', 'Warfighting'], ['3–5 Bdes', 'Per Corps']],
+          bullets: [
+            '<strong>Split HQ:</strong> In many/most Bn/BTGs, the CO runs procurement full-time while a Battle Captain runs the warfighting, aided by embedded data analysts.',
+            '<strong>ePoints Value = Data:</strong> Even though money might theoretically be better spent bringing the worst units up to standard rather than giving the best units more kit, the combat data gathered is too valuable to pass up.'
+          ],
+          note: 'Some experienced formations at corps level (typically 3–5 brigades) loan strong officers across brigades.'
+        },
+
+        // RUSSIAN POSITIONS ACROSS ZERO LINE (2x)
+        ru_trench1: {
+          x: 135, y: 245, type: 'ru', tag: 'Enemy Zero Line (North)', color: '#b91c1c',
+          cat: 'ENEMY TRENCH LINE // CONSTANT UAV HUNT',
+          title: 'Russian Forward Trench Under FPV Overwatch',
+          sub: 'ACROSS ZERO LINE | 80% CASUALTIES FROM UAV',
+          stats: [['80%', 'UAV Casualties'], ['24/7', 'ISR Hunted'], ['400m', 'From 1st Line']],
+          bullets: [
+            '<strong>Pinned Underground:</strong> Any movement between trenches is hunted by the 2nd Line company FPV platoon.'
+          ],
+          note: 'Both sides face the same 4:1 drone-to-soldier ratio.'
+        },
+        ru_trench2: {
+          x: 145, y: 445, type: 'ru', tag: 'Enemy Zero Line (South)', color: '#b91c1c',
+          cat: 'ENEMY TRENCH LINE // 120MM & BOMBER TARGET',
+          title: 'Russian Bunker Hit by 3rd Line 120mm & Heavy Bombers',
+          sub: 'ACROSS ZERO LINE | SHAPED REMOTELY',
+          stats: [['120mm', 'Targeted'], ['Heavy', 'Bomber Hit'], ['ePoints', 'Verified']],
+          bullets: [
+            '<strong>Remote Attrition:</strong> Struck by 3rd Line 120mm mortars and heavy bombers while 1st Line fireteams stay concealed in their burrows.'
+          ],
+          note: 'Most of what we do on foot, they do remotely.'
+        }
+      }
+    },
+
+    // ==========================================================================
+    // MAP 2: KUPYANSK ARMOURED INFANTRY ASSAULT (22 UNITS + 5 ATTACK PHASES)
+    // ==========================================================================
+    assault: {
+      title: "🛰️ SATELLITE VIEW // KUPYANSK ARMOURED ASSAULT (Kupyansk sector, illustrative)",
+      sub: "22 Clickable Units — Tap any Warrior IFV, Drone Swarm, or Fireteam",
+      headerTitle: "🎬 WALK THE KUPYANSK ARMOURED ASSAULT THROUGH STEP-BY-STEP:",
+      phases: [
+        {
+          num: "Phase 1", name: "ISR & Horizontal C2 Prep",
+          looksLike: "Special-Operations-Style Planning: Weeks of ISR route scanning before a single Warrior/IFV moves. Formal chain of command is bypassed ('The Rifles way'): when the enemy across the line gets extra EW, the PC messages his mate from training 2km away directly to borrow 2x EW whizz guys for a couple of days.",
+          lifeLike: "At the ~10km line, cage-armoured IFVs ferry heavy bomber teams forward, while armoured infantry crews who were shipped off working as dismounted infantry, drone pilots, or air defence are pulled back together for the assault.",
+          focusIds: ['hq_btg', 'ew_mates', 'isr_1', 'isr_2', 'ifv_bomber_1', 'ifv_bomber_2'],
+          selectId: 'ew_mates'
+        },
+        {
+          num: "Phase 2", name: "Hundreds of Drones Shape",
+          looksLike: "Hundreds of Drone Teams vs. Hundreds of Russian Defenders: Before infantry or armour close in, hundreds of FPV and heavy bomber teams blind, isolate, and collapse Russian firing positions, backed by 120mm mortars (82mm dropped) and a dedicated strike UGV company.",
+          lifeLike: "Slow, methodical shaping—nothing at all like exercises on Salisbury Plain where we cross 15km in 36 hours. Drones do 80% of the killing before a single boot steps into the objective.",
+          focusIds: ['fpv_1', 'fpv_2', 'fpv_3', 'bomber_1', 'ugv_strike', 'mortar_1', 'ru_1', 'ru_2'],
+          selectId: 'fpv_1'
+        },
+        {
+          num: "Phase 3", name: "IFVs Move Under Drone Net",
+          looksLike: "Tens of Cage-Armoured IFVs (Warrior Symbols) Advance: 100% of IFVs are fitted with cage armour (no pick-up trucks used in the assault). The armoured column bounds forward during thermal crossover under a constant protective net of friendly drones flying overhead.",
+          lifeLike: "Vehicle commanders and the Battle Captain watch live overhead drone streams on a video-call app & a chat app groups, deconflicting fires horizontally (since UAS Friend-or-Foe ID is still unsolved).",
+          focusIds: ['ifv_1', 'ifv_2', 'ifv_3', 'ifv_4', 'ifv_5', 'isr_1', 'isr_2'],
+          selectId: 'ifv_1'
+        },
+        {
+          num: "Phase 4", name: "Tiny Infantry Clear (1973 YKW)",
+          looksLike: "Tiny Infantry Force Disembarks: Once drones and IFV auto-cannons have suppressed the strongpoints, 1–4 man fireteams dismount to clear the trenches methodically under live quadcopter guidance.",
+          lifeLike: "Mirrors the 1973 Yom Kippur War: after Egyptian infantry with ATGMs decimated Israeli armour, Israel used infantry ahead of armour to clear the ATGM path so armour could succeed. In Kupyansk, hundreds of drones + tiny infantry teams enabled tens of IFVs to succeed.",
+          focusIds: ['inf_1', 'inf_2', 'ifv_1', 'ifv_2', 'ru_1', 'ru_2'],
+          selectId: 'inf_1'
+        },
+        {
+          num: "Phase 5", name: "'Everything Soldier' Rotate",
+          looksLike: "Back to Dispersed Multi-Role Duty: Because the lead time on armoured infantry ops is so long, once the objective is consolidated, IFVs return to ferrying heavy bombers to 10km and crews ship back out to work as regular infantry, drone operators, or on Air Defence.",
+          lifeLike: "Extreme role fluidity—like the Aussie volunteer who did trench fighting, then worked as a CMT, then moved to an air defence team all within a couple of weeks.",
+          focusIds: ['ifv_ad', 'aussie_cmt', 'hq_btg', 'ifv_bomber_1'],
+          selectId: 'ifv_ad'
+        }
+      ],
+      units: {
+        ifv_1: {
+          x: 375, y: 295, type: 'ifv', tag: 'IFV-1 (Lead Warrior)', color: '#1d4ed8',
+          cat: 'ARMOURED INFANTRY // WARRIOR IFV SYMBOL',
+          title: 'Lead Assault IFV (100% Cage Armour)',
+          sub: 'NORTH AXIS | MOVING UNDER CONSTANT DRONE NET',
+          stats: [['100%', 'Cage Armour'], ['Drone Net', 'Overhead Cover'], ['Slow', 'Methodical Tempo']],
+          bullets: [
+            '<strong>100% Cage Armour:</strong> Every IFV on the front line is fitted with cage armour against FPVs.',
+            '<strong>Constant Drone Net:</strong> Moves with a dedicated net of friendly ISR/FPV drones flying right above it.',
+            '<strong>Not Salisbury Plain:</strong> Slow, methodical assault after massive drone shaping—nothing like crossing 15km in 36 hours.'
+          ],
+          note: 'Kupyansk used tens of armoured vehicles and hundreds of drone teams so a tiny infantry force could take ground held by hundreds of Russians.'
+        },
+        ifv_2: {
+          x: 415, y: 345, type: 'ifv', tag: 'IFV-2 (Auto-Cannon)', color: '#1d4ed8',
+          cat: 'ARMOURED INFANTRY // DIRECT FIRE',
+          title: '2nd Assault IFV — Suppressing Treeline',
+          sub: 'NORTH AXIS | 30MM / AUTO-CANNON SUPPRESSION',
+          stats: [['Tens', 'Of IFVs Used'], ['4:1', 'Drone:Man Ratio'], ['1–4 Men', 'Carried Inside']],
+          bullets: [
+            '<strong>Special-Ops Preparation:</strong> Route pre-scanned by ISR for mines before the column steps off.',
+            '<strong>Pinpoint Suppression:</strong> Puts heavy automatic cannon fire into bunkers already blinded by FPVs.',
+            '<strong>Thermal Crossover:</strong> Moves during dawn/dusk thermal crossover (though timing shifts as tech evolves).'
+          ],
+          note: 'In 1973 (Yom Kippur War), Israel learned armour couldn’t charge ATGM-heavy infantry alone—here, drones & infantry clear the threat so armour succeeds.'
+        },
+        ifv_3: {
+          x: 455, y: 420, type: 'ifv', tag: 'IFV-3 (South Flank)', color: '#1d4ed8',
+          cat: 'ARMOURED INFANTRY // FLANK BOUND',
+          title: 'IFV — Southern Flank Bound',
+          sub: 'SOUTH AXIS | LIVE CHAT / VIDEO-CALL C2',
+          stats: [['Live', 'Meet/a chat app'], ['100%', 'Cage Armour'], ['Zero', 'Pick-Ups Used']],
+          bullets: [
+            '<strong>No Pick-Ups in the Assault:</strong> Pick-ups are for rear/outskirts—assaults into defended towns use cage-armoured IFVs.',
+            '<strong>Live Feed Guidance:</strong> Vehicle commander watches overhead drone feeds shared in chat and video-call apps groups.',
+            '<strong>FFID Risk:</strong> Because UAS Friend-or-Foe ID is unsolved, tight coordination is vital to avoid friendly fire.'
+          ],
+          note: 'Horizontal C2 lets the IFV platoon talk directly to the drone teams shaping 200m ahead of their tracks.'
+        },
+        ifv_4: {
+          x: 525, y: 315, type: 'ifv', tag: 'IFV-4 (2nd Wave)', color: '#1d4ed8',
+          cat: 'ARMOURED INFANTRY // ECHELON',
+          title: '4th IFV — Follow-On Echelon',
+          sub: 'APPROACH TRACK | OVERWATCH & AMMO',
+          stats: [['2nd Wave', 'Echelon'], ['100%', 'Cage Armour'], ['EW', 'Protected']],
+          bullets: [
+            '<strong>Dispersed Spacing:</strong> Vehicles bound with wide spacing so a single artillery or drone cluster can’t hit two IFVs.',
+            '<strong>Integral Engineers:</strong> Route cleared and camouflaged by battalion protection engineers.'
+          ],
+          note: 'Every armoured movement is planned like a special operation.'
+        },
+        ifv_5: {
+          x: 560, y: 455, type: 'ifv', tag: 'IFV-5 (Overwatch)', color: '#1d4ed8',
+          cat: 'ARMOURED INFANTRY // BASE OF FIRE',
+          title: '5th IFV — Treeline Base of Fire',
+          sub: 'LINE OF DEPARTURE | DIRECT SUPPORT',
+          stats: [['Direct', 'Fire Support'], ['100%', 'Cage Armour'], ['ISR', 'Linked']],
+          bullets: [
+            '<strong>Treeline Hide:</strong> Fires from a camouflaged posadka cut while drone teams hunt enemy ATGMs.',
+            '<strong>1973 YKW Lesson:</strong> Neutralising enemy anti-tank teams first allows armour to dominate.'
+          ],
+          note: 'Combines heavy vehicle optics with overhead quadcopter spotting.'
+        },
+        ifv_bomber_1: {
+          x: 785, y: 195, type: 'ifv', tag: 'IFV-6 (Bomber Taxi)', color: '#2563eb',
+          cat: 'IFV SECONDARY ROLE // ~10KM LINE',
+          title: 'IFV Ferrying Heavy Bomber Team to 10km',
+          sub: 'DEPTH: ~10KM BEHIND FRONT | HEAVY BOMBER TAXI',
+          stats: [['~10 km', 'Drop-Off Line'], ['Heavy', 'Bomber Crew'], ['100%', 'Cage Armour']],
+          bullets: [
+            '<strong>Heavy Bomber Taxi:</strong> IFVs are routinely used to ferry heavy bomber drone teams (and their big hexacopters/mines) to ~10km behind the front.',
+            '<strong>Protected Mobility:</strong> Keeps high-value drone crews safe from artillery splinters and mid-strike drones.'
+          ],
+          note: 'Between major assaults, IFVs spend far more time ferrying bomber teams to the 10km line than doing massed charges.'
+        },
+        ifv_bomber_2: {
+          x: 825, y: 265, type: 'ifv', tag: 'IFV-7 (Bomber Taxi)', color: '#2563eb',
+          cat: 'IFV SECONDARY ROLE // ~10KM LINE',
+          title: 'IFV Staging Heavy Munitions & Drone Crew',
+          sub: 'DEPTH: ~10KM BEHIND FRONT | LOGISTICS SHUTTLE',
+          stats: [['~10 km', 'Staging Line'], ['Vampire', 'Bomber Load'], ['Thermal', 'Crossover']],
+          bullets: [
+            '<strong>Staging at 10km:</strong> Drops off heavy night/dusk bomber teams who launch strikes into the Kupyansk sector.',
+            '<strong>Rapid Pull-Back:</strong> Drops the team under treeline cover and disperses immediately.'
+          ],
+          note: 'Shows how traditional armoured platforms adapt to support unmanned strike.'
+        },
+        ifv_ad: {
+          x: 890, y: 490, type: 'ifv', tag: 'IFV-8 ("Everything Soldier")', color: '#2563eb',
+          cat: '"THE EVERYTHING SOLDIER" // FLUID ROLES',
+          title: 'Armoured Infantry Crew Pulled Back Together',
+          sub: 'STAGING REAR | INFANTRY / DRONES / AIR DEFENCE → IFV',
+          stats: [['Fluid', 'Soldier Roles'], ['Long', 'Op Lead Time'], ['Air Def', 'Off-Mission']],
+          bullets: [
+            '<strong>Shipped Off Between Ops:</strong> Because armoured ops take so long to plan, crews are shipped off to work as regular infantry, drone pilots, or air defence.',
+            '<strong>Pulled Back for Kupyansk:</strong> When the assault plan is ready, crews are pulled back together to man their IFVs.'
+          ],
+          note: 'No one sits idle waiting for an armoured op—everyone does everything.'
+        },
+        inf_1: {
+          x: 315, y: 270, type: 'inf', tag: '1–4 Man Assault Team A', color: '#15803d',
+          cat: 'TINY INFANTRY FORCE // 1–4 MAN FIRETEAM',
+          title: 'Assault Fireteam A (1–4 Men Clearing)',
+          sub: 'OBJECTIVE EDGE | HYPER-DISPERSED MANOEUVRE',
+          stats: [['1–4 Men', 'Unit Size'], ['Tiny', 'Infantry Force'], ['Hundreds', 'Drones Ahead']],
+          bullets: [
+            '<strong>Fireteam Manoeuvre:</strong> Even when assaulting trenches, they go in with a 1–4 man fireteam or small section.',
+            '<strong>Drones Do the Killing:</strong> Hundreds of drone teams shape the objective so a tiny infantry team can clear it methodically.',
+            '<strong>1973 YKW Parallel:</strong> Infantry & drones clear the anti-tank threat ahead of the armour.'
+          ],
+          note: 'Because of the UAS threat, you never see trenches or assaults packed with troops like a long continuous open slit trench.'
+        },
+        inf_2: {
+          x: 335, y: 365, type: 'inf', tag: '1–4 Man Assault Team B', color: '#15803d',
+          cat: 'TINY INFANTRY FORCE // TRENCH CLEARANCE',
+          title: 'Assault Fireteam B (1–4 Men Clearing)',
+          sub: 'SOUTH OBJECTIVE | DRONE-GUIDED CLEARANCE',
+          stats: [['1–4 Men', 'Fireteam'], ['Live ISR', 'Overhead'], ['80%', 'UAV Kills']],
+          bullets: [
+            '<strong>Guided Step-by-Step:</strong> Overhead quadcopter talks the 4-man team through every corner of the trench live.',
+            '<strong>Remote First:</strong> If a bunker resists, they pause and fly an FPV straight into the firing slit rather than rushing it.'
+          ],
+          note: 'Most of what we do on foot, they do remotely.'
+        },
+        isr_1: {
+          x: 390, y: 235, type: 'fpv', tag: 'Drone Net ISR-1', color: '#0f766e',
+          cat: 'OVERHEAD DRONE NET // ROUTE SCANNING',
+          title: 'Protective Drone Net Over Lead IFVs',
+          sub: 'AIRSPACE ABOVE ARMOUR | ROUTE & AMBUSH SCAN',
+          stats: [['100%', 'Route Scanned'], ['4:1', 'Drone Ratio'], ['FFID', 'Unsolved']],
+          bullets: [
+            '<strong>Constant Drone Net:</strong> Armour moves under a continuous net of friendly drones scanning ahead and above.',
+            '<strong>FFID Problem:</strong> Friend-or-Foe ID for UAS is still unsolved—lots of friendly fire if not deconflicted horizontally.'
+          ],
+          note: 'Every infantry company has its own integral ISR and FPV platoon.'
+        },
+        isr_2: {
+          x: 475, y: 365, type: 'fpv', tag: 'Drone Net ISR-2', color: '#0f766e',
+          cat: 'OVERHEAD DRONE NET // TARGET HANDOVER',
+          title: 'Close Escort ISR & Relay Drone',
+          sub: 'SOUTHERN APPROACH | VIDEO-CALL STREAM',
+          stats: [['Live', 'Stream to HQ'], ['2026–27', 'AI Transition'], ['80%', 'UAV Kills']],
+          bullets: [
+            '<strong>Real-Time Spotting:</strong> Streams live video into the Battle Captain’s chat and video-call apps group.',
+            '<strong>AI Transition (2026–27):</strong> Massive testing in 2026 so what is done remotely today will be autonomous in 2027.'
+          ],
+          note: 'Basic lesson: most of what we do, they do remotely; most of what they do remotely, they’ll soon do autonomously.'
+        },
+        fpv_1: {
+          x: 280, y: 195, type: 'fpv', tag: 'FPV Swarm Alpha', color: '#dc2626',
+          cat: 'SHAPING SWARM // HUNDREDS OF DRONE TEAMS',
+          title: 'FPV Strike Swarm Alpha (Blinding Bunkers)',
+          sub: 'KUPYANSK OBJECTIVE | 80% OF ALL KILLS BY UAV',
+          stats: [['80%', 'Kills by UAV'], ['Hundreds', 'Drone Teams'], ['4:1', 'Drone:Man']],
+          bullets: [
+            '<strong>Hundreds of Drone Teams:</strong> Kupyansk succeeded because hundreds of drone teams systematically shaped the hundreds of Russian defenders.',
+            '<strong>80% of Kills:</strong> UAV lethality has stayed constant at ~80% of all kills from 2024 to 2026.'
+          ],
+          note: 'There are now probably more people operating drones than actual riflemen.'
+        },
+        fpv_2: {
+          x: 245, y: 340, type: 'fpv', tag: 'FPV Swarm Bravo', color: '#dc2626',
+          cat: 'SHAPING SWARM // ANTI-ATGM HUNT',
+          title: 'FPV Strike Swarm Bravo (Hunting Russian ATGMs)',
+          sub: 'KUPYANSK BUILDINGS | CLEARING PATH FOR IFVs',
+          stats: [['ATGM', 'Suppression'], ['AI', 'Terminal Lock'], ['80%', 'UAV Kills']],
+          bullets: [
+            '<strong>Protecting the IFVs:</strong> Hunts Russian RPG/ATGM teams in ruined buildings so the Warrior/IFVs can close in.',
+            '<strong>AI Weapons:</strong> In some units, many weapons are already AI-enabled to beat final-metre EW jamming.'
+          ],
+          note: 'Fulfils the 1973 YKW infantry role remotely—clearing anti-tank weapons ahead of the armour.'
+        },
+        fpv_3: {
+          x: 185, y: 240, type: 'fpv', tag: 'FPV Swarm Charlie', color: '#dc2626',
+          cat: 'SHAPING SWARM // REAR ISOLATION',
+          title: 'Mid-Strike FPV Team (Isolating River Crossing)',
+          sub: 'ENEMY DEPTH | CUTTING RUSSIAN REINFORCEMENTS',
+          stats: [['Isolate', 'Objective'], ['Bn Coy', 'Strike Drones'], ['ePoints', 'Logged']],
+          bullets: [
+            '<strong>Cutting the Rear:</strong> Prevents the hundreds of Russian infantry in Kupyansk from reinforcing or resupplying.',
+            '<strong>ePoints Video:</strong> Every strike clip is uploaded to earn ePoints and feed combat analytics.'
+          ],
+          note: 'Backed by the battalion’s dedicated Strike Drone Company.'
+        },
+        bomber_1: {
+          x: 295, y: 430, type: 'bomber', tag: 'Heavy Bomber Hex', color: '#6d28d9',
+          cat: 'HEAVY BOMBER DRONE // DUGOUT BUSTER',
+          title: 'Heavy Bomber Hexacopter (Dropping TM-62 Mines)',
+          sub: 'SOUTHERN TREELINE | FERRIED TO 10KM BY IFV',
+          stats: [['~10 km', 'IFV Ferry'], ['Heavy', 'Payload'], ['Bunker', 'Demolition']],
+          bullets: [
+            '<strong>Ferried by IFV:</strong> Team was carried to the 10km line inside a cage-armoured IFV.',
+            '<strong>Cracking Strongpoints:</strong> Drops anti-tank mines onto Russian dugouts too strong for small FPVs.'
+          ],
+          note: 'Turns heavily fortified cellars into rubble before the 1–4 man assault team arrives.'
+        },
+        ugv_strike: {
+          x: 195, y: 455, type: 'ugv', tag: 'Strike UGV', color: '#6d28d9',
+          cat: 'STRIKE UGV COMPANY',
+          title: 'Dedicated Strike UGV',
+          sub: 'SOUTHERN APPROACH | ONLY STRIKE UGV COY IN WORLD',
+          stats: [['Only 1', 'In The World'], ['Rare', 'Corps Asset'], ['Ground', 'Robot Strike']],
+          bullets: [
+            '<strong>Unique Capability:</strong> While regular battalions have UGV companies strictly for CASEVAC & resupply, one formation has fielded a <strong>dedicated strike UGV company</strong>, which is unusual.'
+          ],
+          note: 'Most battalion UGV companies do CASEVAC/resupply only — a dedicated strike UGV company is unusual.'
+        },
+        ew_mates: {
+          x: 615, y: 225, type: 'ew', tag: 'Borrowed EW Mates (2km)', color: '#0f766e',
+          cat: 'HORIZONTAL C2 // "THE RIFLES WAY"',
+          title: '2x EW Whizz Guys Borrowed from PC’s Mate 2km Away',
+          sub: 'TREELINE HIDE | ZERO FORMAL CHAIN OF COMMAND DELAY',
+          stats: [['2 km', 'From Mate’s Pl'], ['0', 'Higher HQ Forms'], ['2 Days', 'Loan For Op']],
+          bullets: [
+            '<strong>How Horizontal C2 Actually Works:</strong> Enemy across from you gets extra EW before your assault → PC messages his mate from training 2km away → mate sends over 2x EW whizz guys for a couple of days, then they go back.',
+            '<strong>No Asking Permission:</strong> Formal chain of command is largely ignored in engagements—really just implementing The Rifles way of doing things.'
+          ],
+          note: 'COs, OCs, and PCs coordinate horizontally peer-to-peer without waiting for higher HQ.'
+        },
+        aussie_cmt: {
+          x: 650, y: 385, type: 'inf', tag: 'Aussie (Inf→CMT→AD)', color: '#0f766e',
+          cat: 'EXTREME ADAPTABILITY // MULTI-ROLE',
+          title: 'Aussie Volunteer: Trench → CMT → Air Defence',
+          sub: 'FORWARD HANDOVER | FLUID FRONT-LINE ROLES',
+          stats: [['3 Roles', 'In A Few Weeks'], ['Trench', 'Fighting'], ['CMT & AD', 'Next']],
+          bullets: [
+            '<strong>Real Example from Notes:</strong> An Aussie on the front line did trench fighting one week, then went to work as a CMT (medic), then moved to another team to work on air defence—all within a couple of weeks.',
+            '<strong>Bottom-Up Self-Organisation:</strong> People plug gaps wherever the fight needs them.'
+          ],
+          note: 'Contrast with rigid peacetime trade boundaries.'
+        },
+        mortar_1: {
+          x: 720, y: 140, type: 'mortar', tag: '120mm Mortar (No 82mm)', color: '#d97706',
+          cat: 'INDIRECT FIRES // 120MM ONLY',
+          title: '120mm Mortar Section (82mm Completely Dropped)',
+          sub: 'DEPTH: 6KM | HEAVY STAND-OFF FIRES',
+          stats: [['120mm', 'Only Used'], ['0x 82mm', 'Completely Dropped'], ['6–8 km', 'Stand-Off']],
+          bullets: [
+            '<strong>82mm Dropped:</strong> Units have completely dropped the 82mm mortar and only use 120mm mortars.',
+            '<strong>Surviving the Drone Zone:</strong> 120mm range lets crews sit further back in camouflaged pits while delivering heavy shells.'
+          ],
+          note: '82mm range is too short for a 4:1 drone-saturated front.'
+        },
+        hq_btg: {
+          x: 945, y: 310, type: 'ew', tag: 'Small BTG HQ & Data', color: '#0f766e',
+          cat: 'SMALL BTG // BATTLE CAPTAIN vs. CO',
+          title: 'Small BTG HQ: Battle Captain Fights, CO Procures',
+          sub: 'DEPTH: 12KM | CHAT / VIDEO-CALL + DATA ANALYSTS',
+          stats: [['Battle Capt', 'Runs War'], ['CO', 'Runs Procurement'], ['Data Team', 'Embedded']],
+          bullets: [
+            '<strong>Split Command:</strong> In many/most Bn/BTGs, the CO runs procurement full-time while a Battle Captain runs the warfighting.',
+            '<strong>Small BTG Teeth:</strong> Smaller than UK battalions, but packs integral Cyber, EW, ISR, FPV, mid-strike, Strike/UGV Coys, and <strong>embedded data analytics staff</strong>.',
+            '<strong>Corps Mentoring:</strong> 3–5 brigades per Corps; experienced formations at corps level loan good officers to other brigades.'
+          ],
+          note: 'Some small BTGs exist purely as roving units to enter a sector and cause chaos.'
+        },
+        ru_1: {
+          x: 230, y: 265, type: 'ru', tag: 'Russian Strongpoint (Hundreds)', color: '#b91c1c',
+          cat: 'ENEMY DEFENCE // KUPYANSK BUILDINGS',
+          title: 'Hundreds of Dug-In Russian Infantry (North)',
+          sub: 'KUPYANSK SETTLEMENT | BLINDED BY DRONE SWARM',
+          stats: [['Hundreds', 'Russian Inf'], ['Tens', 'UKR IFVs'], ['Tiny', 'UKR Infantry']],
+          bullets: [
+            '<strong>The Force Ratio:</strong> Hundreds of Russian infantry held Kupyansk, yet Ukraine took it with a tiny number of infantry, tens of IFVs, and hundreds of drone teams.',
+            '<strong>Systematic Isolation:</strong> Cut off from resupply and hammered methodically before Ukrainian infantry stepped in.'
+          ],
+          note: 'Proves massed drones + armour can defeat numerical infantry superiority.'
+        },
+        ru_2: {
+          x: 265, y: 390, type: 'ru', tag: 'Russian Treeline Dugouts', color: '#b91c1c',
+          cat: 'ENEMY DEFENCE // ATGM & EW LINE',
+          title: 'Russian Treeline Trench & Extra EW',
+          sub: 'SOUTHERN OBJECTIVE | TARGET OF BORROWED EW MATES',
+          stats: [['Extra EW', 'Neutralised'], ['ATGM', 'Suppressed'], ['80%', 'Losses to UAV']],
+          bullets: [
+            '<strong>Why the EW Mates Came Over:</strong> This sector received extra Russian EW, prompting the Ukrainian PC to call his mate 2km away for two EW whizz guys.',
+            '<strong>Cracked by Heavy Bombers:</strong> Dugouts collapsed by TM-62 mines dropped from heavy hexacopters.'
+          ],
+          note: 'Shows how horizontal C2 solves tactical problems in hours, not weeks.'
+        }
+      }
+    }
+  };
+
+  const SHOP_CATALOG = [
+    { id: 'fpv_pack', name: '10x FPV Strike Drones (Platoon Buy)', cost: 15, boost: 8, desc: 'Bought at platoon level; accounts for 80% of all frontline kills.' },
+    { id: 'isr_quad', name: '2x Thermal ISR Quadcopters (Drone Net)', cost: 20, boost: 10, desc: 'Flies the protective drone net over Warrior/IFVs and scans routes.' },
+    { id: 'hidden_pits', name: '4x Hidden-Opening Pit Kits', cost: 14, boost: 8, desc: 'Combat engineer mechanical hidden roofs so 1–4 man pits stay invisible.' },
+    { id: 'ugv_casevac', name: 'Battalion CASEVAC & Resupply UGV', cost: 45, boost: 14, desc: 'For CASEVAC & resupply (not strike); evacuates wounded from the 1st Line.' },
+    { id: 'bomber_hex', name: 'Heavy Bomber Drone (Ferried to 10km by IFV)', cost: 60, boost: 16, desc: 'Carried to ~10km by cage-armoured IFV to drop heavy munitions on bunkers.' },
+    { id: 'ai_module', name: '2026–27 AI Autonomous Targeting Boards', cost: 35, boost: 14, desc: 'What they do remotely today, they will soon be doing autonomously in 2027.' },
+    { id: 'uxo_salvage', name: 'Neighbour AO Russian UXO Conversion Kit', cost: 12, boost: 6, desc: 'Buy unexploded Russian munitions from neighbouring units to make drone bombs.' },
+    { id: 'ad_50cal', name: 'Outskirts .50 Cal Pick-Up & Interceptor Pack', cost: 28, boost: 10, desc: 'Armoured inf off-mission AD role: downs 80–90% of 110mph piston Mopeds.' }
+  ];
+
+  let currentMap = 'trench';
+  let currentPhaseIdx = 0;
+  let selectedUnitId = 't1_pit1';
+
+  let shopPts = 60;
+  let shopReady = 40;
+  let shopClips = 4;
+  let shopOwned = {};
+
+  // ============================================================================
+  // 1. ESRI WORLD IMAGERY OF THE WIDER KUPYANSK SECTOR (ILLUSTRATIVE) + CANVAS FALLBACK
+  // ============================================================================
+  function loadRealSatelliteTiles(mapKey) {
+    const container = document.getElementById('esri-tiles');
+    // Wider Kupyansk-sector background (zoom 13). Illustrative only — not a claimed position.
+    const startX = 4951;
+    const startY = 2788;
+    const z = 13;
+    let html = '<div style="display:grid; grid-template-columns:repeat(4, 25%); grid-template-rows:repeat(3, 33.333%); width:108%; height:108%; margin:-4% 0 0 -4%;">';
+    for (let ty = 0; ty < 3; ty++) {
+      for (let tx = 0; tx < 4; tx++) {
+        const x = startX + tx;
+        const y = startY + ty;
+        const url = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+        html += `<img src="${url}" alt="" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'"/>`;
+      }
+    }
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function hash(x, y) {
+    let n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+  function noise(x, y) {
+    let ix = Math.floor(x), iy = Math.floor(y);
+    let fx = x - ix, fy = y - iy;
+    fx = fx * fx * (3 - 2 * fx);
+    fy = fy * fy * (3 - 2 * fy);
+    let a = hash(ix, iy), b = hash(ix + 1, iy);
+    let c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
+    return a * (1 - fx) * (1 - fy) + b * fx * (1 - fy) + c * (1 - fx) * fy + d * fx * fy;
+  }
+  function fbm(x, y) {
+    let v = 0, a = 0.5;
+    for (let i = 0; i < 5; i++) {
+      v += a * noise(x, y);
+      x *= 2.03; y *= 2.03; a *= 0.5;
+    }
+    return v;
+  }
+
+  function renderPhotorealisticCanvas(mapKey) {
+    const canvas = document.getElementById('sat-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const img = ctx.createImageData(W, H);
+    const d = img.data;
+
+    const cosA = Math.cos(0.22), sinA = Math.sin(0.22);
+
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        let rx = x * cosA - y * sinA;
+        let ry = x * sinA + y * cosA;
+
+        let n1 = fbm(x / 160, y / 160);
+        let n2 = fbm(x / 35 + n1 * 2, y / 35 + n1 * 2);
+        let grain = (hash(x, y) - 0.5) * 14;
+
+        let parcelX = Math.floor((rx + 200) / 260);
+        let parcelY = Math.floor((ry + 100) / 240);
+        let parcelId = Math.abs(parcelX * 3 + parcelY * 7) % 6;
+
+        let tramDir = (parcelId % 2 === 0) ? rx : ry;
+        let tram = (Math.abs((tramDir % 28)) < 1.8) ? -8 : Math.sin(tramDir * 0.6) * 2.5;
+
+        const fieldColors = [
+          [82, 92, 58],
+          [52, 45, 37],
+          [108, 98, 68],
+          [66, 78, 48],
+          [46, 40, 33],
+          [94, 86, 60]
+        ];
+        let base = fieldColors[parcelId];
+
+        let r = base[0] + (n1 - 0.5) * 28 + (n2 - 0.5) * 18 + tram + grain;
+        let g = base[1] + (n1 - 0.5) * 28 + (n2 - 0.5) * 18 + tram + grain;
+        let b = base[2] + (n1 - 0.5) * 22 + (n2 - 0.5) * 14 + tram * 0.7 + grain;
+
+        let idx = (y * W + x) * 4;
+        d[idx] = Math.max(0, Math.min(255, r));
+        d[idx + 1] = Math.max(0, Math.min(255, g));
+        d[idx + 2] = Math.max(0, Math.min(255, b));
+        d[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+
+    function drawTreeline(pts, width, shelledFactor) {
+      for (let s = 0; s < pts.length - 1; s++) {
+        let x1 = pts[s][0], y1 = pts[s][1], x2 = pts[s + 1][0], y2 = pts[s + 1][1];
+        let dist = Math.hypot(x2 - x1, y2 - y1);
+        let steps = Math.floor(dist / 4);
+        for (let i = 0; i <= steps; i++) {
+          let t = i / steps;
+          let cx = x1 + (x2 - x1) * t + (hash(i, s * 17) - 0.5) * 6;
+          let cy = y1 + (y2 - y1) * t + (hash(i, s * 31) - 0.5) * 6;
+          ctx.fillStyle = "rgba(24, 28, 18, 0.7)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, width * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+
+          let blobs = 3 + Math.floor(hash(i, 99) * 4);
+          for (let j = 0; j < blobs; j++) {
+            let ox = (hash(i * 7 + j, 1) - 0.5) * width;
+            let oy = (hash(i * 7 + j, 2) - 0.5) * width;
+            let rad = 3.5 + hash(i * 7 + j, 3) * 6.5;
+            ctx.fillStyle = "rgba(8, 10, 6, 0.55)";
+            ctx.beginPath();
+            ctx.arc(cx + ox + 4.5, cy + oy + 4.5, rad, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (hash(i * 13 + j, 4) < shelledFactor) {
+              ctx.strokeStyle = "rgba(155, 148, 135, 0.7)";
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(cx + ox - 3, cy + oy - 2);
+              ctx.lineTo(cx + ox + 3, cy + oy + 2);
+              ctx.stroke();
+            } else {
+              let gC = 44 + Math.floor(hash(i * 7 + j, 5) * 34);
+              let rC = 32 + Math.floor(hash(i * 7 + j, 6) * 26);
+              ctx.fillStyle = `rgb(${rC}, ${gC}, 24)`;
+              ctx.beginPath();
+              ctx.arc(cx + ox, cy + oy, rad, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "rgba(130, 150, 82, 0.32)";
+              ctx.beginPath();
+              ctx.arc(cx + ox - 1.5, cy + oy - 1.5, rad * 0.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+    }
+
+    function drawCraters(cx, cy, rx, ry, count) {
+      for (let i = 0; i < count; i++) {
+        let a = hash(i + cx, 1) * Math.PI * 2;
+        let dR = Math.pow(hash(i + cy, 2), 0.75);
+        let x = cx + Math.cos(a) * rx * dR;
+        let y = cy + Math.sin(a) * ry * dR;
+        let r = 2 + Math.pow(hash(i, 3), 2.2) * 9;
+
+        let g = ctx.createRadialGradient(x, y, r * 0.15, x, y, r * 2.1);
+        g.addColorStop(0, "rgba(16, 14, 11, 0.95)");
+        g.addColorStop(0.35, "rgba(145, 130, 102, 0.75)");
+        g.addColorStop(0.7, "rgba(75, 65, 50, 0.35)");
+        g.addColorStop(1, "rgba(75, 65, 50, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawRoad(pts, w) {
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(85, 74, 56, 0.65)";
+      ctx.lineWidth = w + 5;
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+      ctx.stroke();
+
+      ctx.strokeStyle = "#b09c7d";
+      ctx.lineWidth = w;
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(68, 66, 48, 0.65)";
+      ctx.lineWidth = w * 0.28;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawTrench(x, y1, y2, segs) {
+      ctx.save();
+      let dy = (y2 - y1) / segs;
+      ctx.strokeStyle = "rgba(162, 142, 108, 0.88)";
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.moveTo(x, y1);
+      for (let i = 1; i <= segs; i++) {
+        ctx.lineTo(x + (i % 2 === 0 ? -8 : 8), y1 + i * dy);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = "#1a1510";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (mapKey === 'assault') {
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(52, 62, 38, 0.85)";
+      ctx.lineWidth = 52;
+      ctx.beginPath();
+      ctx.moveTo(130, 0); ctx.bezierCurveTo(175, 230, 95, 450, 155, 700);
+      ctx.stroke();
+      ctx.strokeStyle = "#1c3b4d";
+      ctx.lineWidth = 30;
+      ctx.stroke();
+      ctx.restore();
+
+      drawRoad([[1120, 290], [820, 265], [525, 315], [375, 295], [235, 270], [130, 265]], 9);
+      drawRoad([[820, 265], [560, 455], [455, 420], [265, 390]], 7.5);
+      drawRoad([[785, 40], [785, 660]], 6.5);
+
+      drawCraters(255, 310, 160, 220, 160);
+      drawCraters(440, 350, 140, 180, 75);
+
+      for (let i = 0; i < 22; i++) {
+        let bx = 195 + (hash(i, 10) * 115);
+        let by = 185 + (hash(i, 20) * 255);
+        let bw = 16 + hash(i, 30) * 22;
+        let bh = 12 + hash(i, 40) * 14;
+        let ang = (hash(i, 50) - 0.5) * 0.4;
+        ctx.save();
+        ctx.translate(bx, by); ctx.rotate(ang);
+        ctx.strokeStyle = "rgba(120, 112, 98, 0.5)";
+        ctx.strokeRect(-4, -4, bw + 8, bh + 8);
+        ctx.fillStyle = "rgba(0,0,0,0.6)";
+        ctx.fillRect(3, 3, bw, bh);
+        const roofs = ["#8c7d70", "#7d4e40", "#5b6973", "#968878"];
+        ctx.fillStyle = roofs[i % roofs.length];
+        ctx.fillRect(0, 0, bw, bh);
+        ctx.fillStyle = "rgba(255,255,255,0.16)";
+        ctx.fillRect(0, 0, bw, bh * 0.45);
+        if (i % 2 === 0) {
+          ctx.fillStyle = "#1f1914";
+          ctx.beginPath();
+          ctx.arc(bw * 0.5, bh * 0.5, bh * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      drawTrench(265, 175, 445, 14);
+      drawTreeline([[150, 20], [135, 680]], 20, 0.3);
+      drawTreeline([[275, 140], [260, 520]], 22, 0.65);
+      drawTreeline([[565, 40], [545, 660]], 26, 0.25);
+      drawTreeline([[795, 40], [775, 660]], 28, 0.1);
+      drawTreeline([[200, 165], [1050, 195]], 22, 0.2);
+    } else {
+      drawRoad([[1120, 250], [800, 245], [465, 315], [255, 355], [135, 340]], 8.5);
+      drawRoad([[1120, 520], [915, 525], [555, 475], [365, 395], [270, 495]], 8);
+      drawRoad([[685, 50], [685, 650]], 6.5);
+
+      drawCraters(260, 350, 130, 260, 180);
+      drawCraters(140, 350, 110, 260, 130);
+      drawCraters(460, 350, 110, 250, 85);
+
+      drawTrench(140, 120, 590, 22);
+      drawTrench(265, 110, 600, 24);
+      drawTrench(460, 95, 610, 24);
+      drawTrench(685, 115, 590, 20);
+
+      drawTreeline([[142, 40], [138, 660]], 20, 0.65);
+      drawTreeline([[268, 40], [262, 660]], 20, 0.7);
+      drawTreeline([[465, 40], [458, 660]], 28, 0.25);
+      drawTreeline([[690, 40], [682, 660]], 28, 0.12);
+      drawTreeline([[60, 350], [1080, 370]], 22, 0.3);
+    }
+  }
+
+  // ============================================================================
+  // RENDER WALKTHROUGH BAR, VECTORS & 22 CLICKABLE UNIT MARKERS
+  // ============================================================================
+  function renderWalkthroughBar() {
+    const mapData = MAPS[currentMap];
+    document.getElementById('wt-header-title').textContent = mapData.headerTitle;
+
+    const stepsContainer = document.getElementById('wt-steps-container');
+    stepsContainer.innerHTML = '';
+
+    mapData.phases.forEach((p, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-btn' + (idx === currentPhaseIdx ? ' active' : '');
+      btn.onclick = () => selectPhase(idx);
+      btn.innerHTML = `<span class="step-num mono">${p.num}</span><span class="step-name">${p.name}</span>`;
+      stepsContainer.appendChild(btn);
+    });
+
+    const activePhase = mapData.phases[currentPhaseIdx];
+    const labelA = currentMap === 'trench' ? '🏗️ What This Trench Line Looks Like:' : '🎯 Tactical Action:';
+    const labelB = currentMap === 'trench' ? '🪖 What Life Is Like Inside:' : '🔄 How Units Coordinate:';
+
+    document.getElementById('wt-banner-text').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <strong style="font-size:0.84rem; color:var(--blue);">${activePhase.num} — ${activePhase.name}</strong>
+        <span class="mono" style="font-size:0.7rem; font-weight:800; color:var(--amber); background:#fef3c7; padding:2px 8px; border-radius:4px; border:1px solid #fde68a;">Highlighted in Yellow Rings on Map ▼</span>
+      </div>
+      <div class="wt-banner-grid">
+        <div class="wt-box"><strong>${labelA}</strong>${activePhase.looksLike}</div>
+        <div class="wt-box"><strong>${labelB}</strong>${activePhase.lifeLike}</div>
+      </div>
+    `;
+  }
+
+  function selectPhase(idx) {
+    currentPhaseIdx = idx;
+    const phase = MAPS[currentMap].phases[idx];
+    renderWalkthroughBar();
+    selectUnit(phase.selectId);
+  }
+
+  function nextPhase() {
+    const phases = MAPS[currentMap].phases;
+    selectPhase((currentPhaseIdx + 1) % phases.length);
+  }
+
+  function renderMapAndUnits() {
+    const mapData = MAPS[currentMap];
+    const phase = mapData.phases[currentPhaseIdx];
+    const svg = document.getElementById('tactical-svg');
+    const unitsLayer = document.getElementById('units-layer');
+
+    let svgHtml = '';
+
+    if (currentMap === 'assault') {
+      svgHtml += `
+        <line x1="305" y1="45" x2="305" y2="660" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,6"/>
+        <line x1="600" y1="45" x2="600" y2="660" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="6,6"/>
+        <line x1="840" y1="45" x2="840" y2="660" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6,6"/>
+
+        <rect x="155" y="48" width="140" height="20" rx="4" fill="rgba(255,255,255,0.92)" stroke="#dc2626"/>
+        <text x="225" y="62" fill="#b91c1c" font-size="10" font-weight="bold" text-anchor="middle" class="mono">KUPYANSK OBJ (0km)</text>
+
+        <rect x="380" y="48" width="190" height="20" rx="4" fill="rgba(255,255,255,0.92)" stroke="#1d4ed8"/>
+        <text x="475" y="62" fill="#1d4ed8" font-size="10" font-weight="bold" text-anchor="middle" class="mono">IFV &amp; DRONE NET AXIS (1–5km)</text>
+
+        <rect x="645" y="48" width="175" height="20" rx="4" fill="rgba(255,255,255,0.92)" stroke="#0f766e"/>
+        <text x="732" y="62" fill="#0f766e" font-size="10" font-weight="bold" text-anchor="middle" class="mono">10KM BOMBER TAXI &amp; FIRES</text>
+
+        <ellipse cx="445" cy="365" rx="135" ry="110" fill="rgba(59, 130, 246, 0.08)" stroke="#38bdf8" stroke-width="2" class="dash-slow"/>
+        <text x="445" y="245" fill="#ffffff" font-size="9.5" font-weight="bold" text-anchor="middle" class="mono">CONSTANT OVERHEAD DRONE NET PROTECTING ARMOUR</text>
+
+        <path d="M 390 235 Q 310 215 235 260" fill="none" stroke="#ef4444" stroke-width="2.5" class="dash-fast"/>
+        <path d="M 475 365 Q 360 360 270 385" fill="none" stroke="#ef4444" stroke-width="2.5" class="dash-fast"/>
+        <path d="M 295 430 Q 275 410 265 390" fill="none" stroke="#a855f7" stroke-width="2.5" class="dash-fast"/>
+
+        <path d="M 525 315 L 375 295 L 315 270" fill="none" stroke="#3b82f6" stroke-width="4" class="dash-fast"/>
+        <path d="M 560 455 L 455 420 L 335 365" fill="none" stroke="#3b82f6" stroke-width="4" class="dash-fast"/>
+        <path d="M 890 490 L 825 265 L 785 195" fill="none" stroke="#60a5fa" stroke-width="3" class="dash-slow"/>
+
+        <path d="M 720 140 Q 460 95 235 260" fill="none" stroke="#f59e0b" stroke-width="2.2" class="dash-slow"/>
+        <path d="M 335 450 L 195 455 L 260 395" fill="none" stroke="#c084fc" stroke-width="3" class="dash-fast"/>
+      `;
+    } else {
+      // Map 1: 3-Line Trench System Belts (Highlight active belt)
+      const b0 = currentPhaseIdx === 0 ? 'rgba(239,68,68,0.14)' : 'rgba(239,68,68,0.03)';
+      const b1 = currentPhaseIdx === 1 ? 'rgba(34,197,94,0.14)' : 'rgba(34,197,94,0.03)';
+      const b2 = currentPhaseIdx === 2 ? 'rgba(59,130,246,0.14)' : 'rgba(59,130,246,0.03)';
+
+      svgHtml += `
+        <rect x="200" y="45" width="155" height="615" fill="${b0}"/>
+        <rect x="355" y="45" width="235" height="615" fill="${b1}"/>
+        <rect x="590" y="45" width="490" height="615" fill="${b2}"/>
+
+        <line x1="200" y1="45" x2="200" y2="660" stroke="#ef4444" stroke-width="2" stroke-dasharray="6,6"/>
+        <line x1="355" y1="45" x2="355" y2="660" stroke="#22c55e" stroke-width="2" stroke-dasharray="6,6"/>
+        <line x1="590" y1="45" x2="590" y2="660" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,6"/>
+
+        <rect x="205" y="48" width="145" height="22" rx="4" fill="rgba(255,255,255,0.95)" stroke="#dc2626" stroke-width="1.5"/>
+        <text x="277" y="63" fill="#b91c1c" font-size="9.5" font-weight="bold" text-anchor="middle" class="mono">1ST LINE: ZERO (0–500m)</text>
+
+        <rect x="375" y="48" width="195" height="22" rx="4" fill="rgba(255,255,255,0.95)" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="472" y="63" fill="#15803d" font-size="9.5" font-weight="bold" text-anchor="middle" class="mono">2ND LINE: DRONE HIDES (1–3km)</text>
+
+        <rect x="640" y="48" width="250" height="22" rx="4" fill="rgba(255,255,255,0.95)" stroke="#1d4ed8" stroke-width="1.5"/>
+        <text x="765" y="63" fill="#1d4ed8" font-size="9.5" font-weight="bold" text-anchor="middle" class="mono">3RD LINE: 120MM, 10KM IFV &amp; REAR (4–15km)</text>
+
+        <path d="M 455 185 Q 300 180 140 245" fill="none" stroke="#ef4444" stroke-width="2.5" class="dash-fast"/>
+        <path d="M 465 315 Q 310 350 145 445" fill="none" stroke="#ef4444" stroke-width="2.5" class="dash-fast"/>
+        <path d="M 555 475 L 365 395 L 255 355" fill="none" stroke="#2dd4bf" stroke-width="3.2" class="dash-fast"/>
+        <path d="M 465 315 L 375 245 L 265 215" fill="none" stroke="#2dd4bf" stroke-width="3.2" class="dash-fast"/>
+        <path d="M 685 245 L 535 245 L 455 185" fill="none" stroke="#14b8a6" stroke-width="3.2" class="dash-fast"/>
+        <path d="M 675 175 Q 410 120 140 245" fill="none" stroke="#f59e0b" stroke-width="2.2" class="dash-slow"/>
+      `;
+    }
+
+    svg.innerHTML = svgHtml;
+
+    unitsLayer.innerHTML = '';
+    Object.keys(mapData.units).forEach(id => {
+      const u = mapData.units[id];
+      const isSelected = (id === selectedUnitId);
+      const isPhaseFocus = phase.focusIds.includes(id);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unit-marker'
+        + (isSelected ? ' selected' : '')
+        + (isPhaseFocus ? ' phase-focus' : '');
+      btn.style.left = (u.x / 1120 * 100).toFixed(2) + '%';
+      btn.style.top = (u.y / 700 * 100).toFixed(2) + '%';
+      btn.style.setProperty('--u-color', u.color);
+      btn.onclick = () => selectUnit(id);
+
+      btn.innerHTML = `
+        <div class="unit-box">${getUnitSvg(u.type, u.color)}</div>
+        <span class="unit-tag">${u.tag}</span>
+      `;
+      unitsLayer.appendChild(btn);
+    });
+  }
+
+  function selectUnit(id) {
+    const mapData = MAPS[currentMap];
+    if (!mapData.units[id]) id = Object.keys(mapData.units)[0];
+    selectedUnitId = id;
+    const u = mapData.units[id];
+
+    renderMapAndUnits();
+
+    const catEl = document.getElementById('card-cat');
+    catEl.textContent = u.cat;
+    catEl.style.color = u.color;
+
+    document.getElementById('card-title').textContent = u.title;
+    document.getElementById('card-sub').textContent = u.sub;
+
+    document.getElementById('card-stats').innerHTML = u.stats.map(s => `
+      <div class="stat-chip">
+        <span class="stat-val" style="color:${u.color};">${s[0]}</span>
+        <span class="stat-lbl">${s[1]}</span>
+      </div>
+    `).join('');
+
+    document.getElementById('card-bullets').innerHTML = u.bullets.map(b => `<li>${b}</li>`).join('');
+    document.getElementById('card-note').innerHTML = `<strong>🇬🇧 Key Takeaway:</strong><span>${u.note}</span>`;
+  }
+
+  function renderQuickRoster() {
+    const mapData = MAPS[currentMap];
+    const container = document.getElementById('legend-pills');
+    container.innerHTML = '';
+    Object.keys(mapData.units).forEach(id => {
+      const u = mapData.units[id];
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'leg-pill';
+      pill.textContent = u.tag;
+      pill.onclick = () => selectUnit(id);
+      container.appendChild(pill);
+    });
+  }
+
+  function switchMap(mapKey) {
+    currentMap = mapKey;
+    currentPhaseIdx = 0;
+    document.getElementById('btn-map-trench').classList.toggle('active', mapKey === 'trench');
+    document.getElementById('btn-map-assault').classList.toggle('active', mapKey === 'assault');
+
+    const mapData = MAPS[mapKey];
+    document.getElementById('hud-title').textContent = mapData.title;
+    document.getElementById('hud-sub').textContent = mapData.sub;
+
+    loadRealSatelliteTiles(mapKey);
+    renderPhotorealisticCanvas(mapKey);
+    renderWalkthroughBar();
+    renderQuickRoster();
+    selectUnit(mapData.phases[0].selectId);
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ============================================================================
+  // PLATOON ePOINTS SHOP
+  // ============================================================================
+  function renderShop() {
+    const grid = document.getElementById('shop-items');
+    if (!grid) return;
+    grid.innerHTML = '';
+    SHOP_CATALOG.forEach(item => {
+      const count = shopOwned[item.id] || 0;
+      const div = document.createElement('div');
+      div.className = 'item-card';
+      div.innerHTML = `
+        <div>
+          <strong style="font-size:0.83rem; display:block; margin-bottom:3px;">${item.name}</strong>
+          <p style="font-size:0.74rem; color:var(--text-sec);">${item.desc}</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-light); padding-top:6px;">
+          <span class="mono" style="font-size:0.72rem; font-weight:700; color:var(--green);">${count > 0 ? '✓ Owned: x' + count : 'Readiness +' + item.boost + '%'}</span>
+          <button type="button" class="buy-btn mono" onclick="buyKit('${item.id}')">${item.cost} ePTS</button>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function addPts(amount, label) {
+    shopPts += amount;
+    shopClips += 1;
+    document.getElementById('shop-pts').textContent = shopPts + ' ePTS';
+    document.getElementById('shop-clips').textContent = shopClips + ' Clips';
+    document.getElementById('shop-log').innerHTML = `<strong style="color:var(--green);">[+${amount} ePTS]:</strong> Verified video logged (${label}). Combat data harvested for analytics.`;
+  }
+
+  function resetShopToZero() {
+    shopPts = 0;
+    shopReady = 0;
+    shopClips = 0;
+    shopOwned = {};
+    document.getElementById('shop-pts').textContent = '0 ePTS';
+    document.getElementById('shop-ready').textContent = '0%';
+    document.getElementById('shop-clips').textContent = '0 Clips';
+    document.getElementById('shop-log').innerHTML = `<strong style="color:var(--red);">[SHOP RESET TO 0]:</strong> Points, readiness, strike clips, and owned kit reset to 0.`;
+    renderShop();
+  }
+
+  function buyKit(id) {
+    const item = SHOP_CATALOG.find(i => i.id === id);
+    if (shopPts < item.cost) {
+      document.getElementById('shop-log').innerHTML = `<strong style="color:var(--red);">[NEED MORE ePTS]:</strong> Costs ${item.cost} ePTS (you have ${shopPts} ePTS). Log more strike clips on the left!`;
+      return;
+    }
+    shopPts -= item.cost;
+    shopOwned[id] = (shopOwned[id] || 0) + 1;
+    shopReady = Math.min(100, shopReady + item.boost);
+    document.getElementById('shop-pts').textContent = shopPts + ' ePTS';
+    document.getElementById('shop-ready').textContent = shopReady + '%';
+    document.getElementById('shop-log').innerHTML = `<strong style="color:var(--blue);">[ORDERED]:</strong> ${item.name} (-${item.cost} ePTS). Direct unit delivery.`;
+    renderShop();
+  }
+
+  // Initialise immediately with Map 1 (The 3 Lines of Trenches)
+  switchMap('trench');
+  renderShop();
+</script>
+</body>
+</html>
